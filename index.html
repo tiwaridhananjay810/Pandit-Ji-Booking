@@ -3,300 +3,271 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b210d">
 <title>PANDIT JI BOOKING</title>
-
 <style>
-*{box-sizing:border-box;scroll-behavior:smooth}
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#fff8eb;
-color:#40210f;
-}
-
-header{
-background:#8b350b;
-color:white;
-text-align:center;
-padding:22px 10px;
-}
-
-header h1{margin:0;font-size:27px}
-
-nav{
-background:#542009;
-padding:15px 5px;
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:18px;
-position:sticky;
-top:0;
-z-index:10;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-font-weight:bold;
-}
-
-.hero{
-text-align:center;
-padding:50px 15px;
-background:#ffe0a3;
-}
-
-button{
-background:#a9440a;
-color:white;
-padding:12px 22px;
-border:none;
-border-radius:7px;
-cursor:pointer;
-margin:5px;
-font-size:16px;
-}
-
-section{
-padding:35px 15px;
-text-align:center;
-scroll-margin-top:65px;
-}
-
-.services{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px;
-max-width:1000px;
-margin:auto;
-}
-
-.card{
-background:white;
-padding:22px;
-border-radius:12px;
-box-shadow:0 2px 9px #0002;
-}
-
-.card h3{color:#913b0c}
-
-form{
-max-width:450px;
-margin:auto;
-background:white;
-padding:22px;
-border-radius:12px;
-}
-
-input,select,textarea{
-width:100%;
-padding:12px;
-margin:8px 0;
-border:1px solid #ccc;
-border-radius:6px;
-font-size:16px;
-}
-
-footer{
-background:#542009;
-color:white;
-text-align:center;
-padding:20px;
-}
+:root{--maroon:#741d12;--red:#9e2c18;--saffron:#e58a22;--gold:#e9bd61;--cream:#fff7e8;--ink:#482016;--green:#247444}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--cream)}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:10px;padding:12px 18px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary{background:#fff0d1;color:var(--maroon);border:1px solid #e4bd75}
+button.danger{background:#8e251b}
+.hidden{display:none!important}
+header{background:linear-gradient(115deg,#65170d,#a63a17 60%,#d4771d);color:#fff;text-align:center;padding:22px 14px 18px;border-bottom:4px solid var(--gold)}
+.brand-mark{font-size:42px;line-height:1.1}
+header h1{font-size:clamp(22px,5vw,32px);margin:7px 0 4px;letter-spacing:1px}
+header p{margin:5px 0;color:#ffe7b2}
+nav{position:sticky;top:0;z-index:10;background:#51150d;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px}
+nav a{color:#fff4d8;text-decoration:none;font-weight:700;padding:9px 11px;border-radius:8px;font-size:14px}
+nav a:hover{background:#87301a}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.hero{margin:18px auto 0;max-width:1100px;border:1px solid #e5bd71;border-radius:22px;padding:30px 18px;text-align:center;background:radial-gradient(circle at 50% 0,#fff0c5,#f9d58e 58%,#eab35e);box-shadow:0 8px 25px #6e2a1618}
+.hero .om{font-size:48px}
+.hero h2{font-size:clamp(24px,5vw,36px);margin:8px 0;color:#6f1e10}
+.hero p{line-height:1.6;margin:8px auto 18px;max-width:650px}
+.hero .sub{font-size:13px;color:#6d3218}
+.section-title{text-align:center;color:#762512;margin:24px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fffdf8;border:1px solid #efd9ad;border-radius:15px;padding:18px;box-shadow:0 4px 14px #54200c12}
+.card h3{margin:0 0 8px;color:#8d2b13}
+.price{font-weight:700;color:#7c2713}
+form,.panel{max-width:680px;margin:0 auto;background:#fffdf8;padding:20px;border:1px solid #efd9ad;border-radius:16px;box-shadow:0 4px 14px #54200c12}
+label{display:block;text-align:left;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9c7aa;border-radius:9px;background:#fff;font-size:16px;color:#3c2419}
+textarea{min-height:85px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:#76533c;line-height:1.5}
+.total{background:#fff1d3;border:1px solid #e8c67d;padding:12px;border-radius:10px;margin:12px 0;text-align:left;font-weight:700}
+.status{display:inline-block;padding:5px 9px;border-radius:30px;font-size:12px;font-weight:700;background:#fff0ce;color:#78400b}
+.status.paid{background:#dff3e4;color:#176238}
+.status.due{background:#ffe4df;color:#a12a1a}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.booking-card{margin:12px 0;text-align:left}
+.booking-card p{margin:6px 0;line-height:1.4}
+footer{margin-top:35px;text-align:center;background:#51150d;color:#ffe9c3;padding:22px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#3e2519;color:white;padding:12px 18px;border-radius:10px;z-index:50;max-width:90%;box-shadow:0 5px 20px #0003}
+.modal{position:fixed;inset:0;background:#170a08b8;display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal-box{width:min(480px,100%);background:var(--cream);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}
+.modal-box h2{margin-top:0;color:var(--maroon)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.small{font-size:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.wrap{padding:12px}.hero{padding:24px 14px}nav{gap:2px}nav a{padding:8px;font-size:13px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>🙏 PANDIT JI BOOKING 🙏</h1>
-<p>आपकी पूजा, हमारे अनुभवी पंडित जी</p>
+  <div class="brand-mark">🙏 🪔 🙏</div>
+  <h1>PANDIT JI BOOKING</h1>
+  <p>आपकी पूजा, हमारे अनुभवी पंडित जी</p>
 </header>
-
 <nav>
-<a href="#home">Home</a>
-<a href="#services">Puja</a>
-<a href="#booking">Booking</a>
-<a href="#login">Login</a>
+  <a href="#home">Home</a><a href="#services">Puja</a><a href="#booking">Booking</a>
+  <a href="#history">My Bookings</a><a href="#account">Account</a>
 </nav>
 
-<div class="hero" id="home">
-<h2>हर पूजा के लिए पंडित जी बुक करें</h2>
-<p>अब घर बैठे पूजा की ऑनलाइन बुकिंग करें।</p>
-<button onclick="location.href='#booking'">Book Now</button>
-</div>
-
-<section id="services">
-<h2>🪔 हमारी पूजा सेवाएं 🪔</h2>
-
-<div class="services">
-
-<div class="card">
-<h3>सत्यनारायण पूजा</h3>
-<p>घर में सुख और समृद्धि के लिए।</p>
-</div>
-
-<div class="card">
-<h3>गृह प्रवेश पूजा</h3>
-<p>नए घर में शुभ प्रवेश के लिए।</p>
-</div>
-
-<div class="card">
-<h3>विवाह पूजा</h3>
-<p>विवाह संस्कार के लिए।</p>
-</div>
-
-<div class="card">
-<h3>रुद्राभिषेक</h3>
-<p>भगवान शिव की विशेष पूजा।</p>
-</div>
-
-</div>
+<main>
+<section class="hero" id="home">
+  <div class="om">ॐ</div>
+  <h2>हर शुभ अवसर पर पंडित जी आपके साथ</h2>
+  <p>घर बैठे पूजा बुक करें। पूजा की तारीख, समय, भाषा और सामग्री का विकल्प अपनी सुविधा के अनुसार चुनें।</p>
+  <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">पूजा बुक करें</button>
+  <div class="sub">शुभारंभ • श्रद्धा • सेवा</div>
 </section>
 
-<section id="booking">
-<h2>🙏 पूजा बुकिंग करें 🙏</h2>
-
-<form id="bookingForm">
-
-<input type="text" id="name"
-placeholder="आपका नाम" required>
-
-<input type="tel" id="phone"
-placeholder="मोबाइल नंबर" required>
-
-<select id="puja" required>
-<option value="">पूजा चुनें</option>
-<option>सत्यनारायण पूजा</option>
-<option>गृह प्रवेश पूजा</option>
-<option>विवाह पूजा</option>
-<option>रुद्राभिषेक</option>
-</select>
-
-<input type="date" id="date" required>
-
-<textarea id="address"
-placeholder="पूरा पता" required></textarea>
-
-<button type="submit" id="submitBtn">
-Submit Booking
-</button>
-
-<p id="message"></p>
-
-</form>
+<section class="wrap" id="services">
+  <h2 class="section-title">🪔 हमारी पूजा सेवाएँ 🪔</h2>
+  <div class="grid" id="pujaList"></div>
 </section>
 
-<section id="login">
-<h2>🔐 Login</h2>
-
-<button onclick="alert('Customer Login जल्द शुरू होगा')">
-Customer Login
-</button>
-
-<button onclick="alert('Pandit Login जल्द शुरू होगा')">
-Pandit Ji Login
-</button>
-
-<button onclick="alert('Admin Login जल्द शुरू होगा')">
-Admin Login
-</button>
+<section class="wrap" id="booking">
+  <h2 class="section-title">🙏 पूजा बुकिंग करें 🙏</h2>
+  <form id="bookingForm">
+    <p class="note" id="bookingNotice">बुकिंग करने के लिए पहले ग्राहक अकाउंट से लॉगिन करें।</p>
+    <div class="row">
+      <div><label for="name">आपका नाम</label><input id="name" required maxlength="80" placeholder="पूरा नाम"></div>
+      <div><label for="phone">मोबाइल नंबर</label><input id="phone" required type="tel" inputmode="numeric" pattern="[0-9+\-\s]{10,16}" placeholder="मोबाइल नंबर"></div>
+    </div>
+    <label for="puja">पूजा चुनें</label><select id="puja" required><option value="">पूजा चुनें</option></select>
+    <div class="row">
+      <div><label for="date">पूजा की तारीख</label><input id="date" type="date" required></div>
+      <div><label for="time">पूजा का समय</label><input id="time" type="time" required></div>
+    </div>
+    <label for="address">पूजा का पूरा पता</label><textarea id="address" required maxlength="500" placeholder="मकान नंबर, गली, शहर, पिन कोड"></textarea>
+    <div class="row">
+      <div><label for="explainLanguage">पूजा समझाने की भाषा</label>
+        <select id="explainLanguage"><option>Hindi</option><option>Sanskrit</option><option>Bengali</option><option>Gujarati</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Nepali</option><option>Marwari</option><option>Odia</option><option>Assamese</option><option>English</option></select>
+      </div>
+      <div><label for="mantraLanguage">मंत्र की भाषा</label>
+        <select id="mantraLanguage"><option>Sanskrit</option><option>Hindi</option><option>Bengali</option><option>Gujarati</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Nepali</option><option>Marwari</option><option>Odia</option><option>Assamese</option><option>English</option></select>
+      </div>
+    </div>
+    <label for="samagri">पूजा सामग्री</label>
+    <select id="samagri"><option value="no">नहीं, सामग्री की व्यवस्था मैं स्वयं करूँगा</option><option value="yes">हाँ, पंडित जी सामग्री लेकर आएँ</option></select>
+    <div class="total" id="priceSummary">पूजा शुल्क: कीमत लोड हो रही है…</div>
+    <p class="note">कोई एडवांस पेमेंट नहीं। पूजा के बाद पंडित जी को सीधे नकद या UPI/बैंक ट्रांसफर से भुगतान करें। PAID / DUE की पुष्टि केवल एडमिन करेंगे।</p>
+    <button type="submit" id="submitBtn">Booking Submit करें</button>
+    <p id="bookingMessage" class="note" aria-live="polite"></p>
+  </form>
 </section>
 
-<footer>
-<p>🙏 PANDIT JI BOOKING 🙏</p>
-<p>© 2026 All Rights Reserved</p>
-</footer>
+<section class="wrap" id="history">
+  <h2 class="section-title">📖 मेरी बुकिंग</h2>
+  <div id="historyList" class="panel"><p class="note">अपनी बुकिंग देखने के लिए ग्राहक अकाउंट से लॉगिन करें।</p></div>
+</section>
 
-<!-- FIREBASE -->
+<section class="wrap" id="account">
+  <h2 class="section-title">🔐 Account / Login</h2>
+  <div class="panel" id="accountPanel">
+    <p id="accountInfo">आप लॉगिन नहीं हैं।</p>
+    <div class="actions"><button onclick="openAuth('login')">Login</button><button class="secondary" onclick="openAuth('signup')">Customer Sign Up</button><button class="secondary" onclick="logout()">Logout</button></div>
+    <p class="note">Admin और Pandit अकाउंट अधिकृत रूप से बनाए जाएँगे। ग्राहक Sign Up से केवल Customer अकाउंट बनता है।</p>
+  </div>
+</section>
+
+<section class="wrap hidden" id="adminSection">
+  <h2 class="section-title">⚙️ Admin Dashboard</h2>
+  <div class="panel">
+    <h3>नई पूजा जोड़ें</h3>
+    <form id="pujaForm">
+      <label>पूजा का नाम</label><input id="newPujaName" required maxlength="80">
+      <label>विवरण</label><input id="newPujaDesc" maxlength="200">
+      <div class="row"><div><label>पूजा शुल्क (₹)</label><input id="newPujaPrice" type="number" min="0" required></div><div><label>सामग्री शुल्क (₹)</label><input id="newSamagriPrice" type="number" min="0" required></div></div>
+      <button type="submit">पूजा सेव करें</button>
+    </form>
+    <h3 style="margin-top:25px">सभी बुकिंग और पेमेंट</h3>
+    <div id="adminBookings"></div>
+  </div>
+</section>
+
+<section class="wrap hidden" id="panditSection">
+  <h2 class="section-title">🧑‍🦳 Pandit Dashboard</h2>
+  <div class="panel"><p class="note">पंडित अकाउंट को एडमिन द्वारा बुकिंग असाइन किए जाने के बाद यहाँ बुकिंग दिखाई जाएगी। भुगतान PAID/DUE केवल एडमिन बदल सकते हैं।</p><div id="panditBookings"></div></div>
+</section>
+</main>
+
+<footer><div>🙏 PANDIT JI BOOKING 🙏</div><div class="small">© 2026 All Rights Reserved</div></footer>
+<div id="toast" class="hidden"></div>
+
+<div id="authModal" class="modal hidden">
+ <div class="modal-box">
+  <div class="topline"><h2 id="authTitle">Login</h2><button class="secondary" onclick="closeAuth()">बंद करें</button></div>
+  <form id="authForm">
+   <label for="authEmail">Email</label><input id="authEmail" type="email" required autocomplete="username">
+   <label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password">
+   <button id="authSubmit" type="submit">Login</button><p id="authMessage" class="note"></p>
+  </form>
+ </div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
 <script>
-
-// FIREBASE CONFIG
-
 const firebaseConfig = {
-apiKey: "AIzaSyAwbRqO6oMGysIkEPA90yid6WlcpNUpHA8",
-authDomain: "pandit-ji-booking-6ca09.firebaseapp.com",
-projectId: "pandit-ji-booking-6ca09",
-storageBucket: "pandit-ji-booking-6ca09.firebasestorage.app",
-messagingSenderId: "508973447362",
-appId: "1:508973447362:web:55158b367a6d88de08a35b",
-measurementId: "G-RYV9YPC3QE"
+ apiKey:"AIzaSyAwbRqO6oMGysIkEPA90yid6WlcpNUpHA8",
+ authDomain:"pandit-ji-booking-6ca09.firebaseapp.com",
+ projectId:"pandit-ji-booking-6ca09",
+ storageBucket:"pandit-ji-booking-6ca09.firebasestorage.app",
+ messagingSenderId:"508973447362",
+ appId:"1:508973447362:web:55158b367a6d88de08a35b",
+ measurementId:"G-RYV9YPC3QE"
 };
-
-// INITIALIZE FIREBASE
-
 firebase.initializeApp(firebaseConfig);
-
-const db = firebase.firestore();
-
-// BOOKING SYSTEM
-
-document.getElementById("bookingForm")
-.addEventListener("submit", async function(e){
-
-e.preventDefault();
-
-const btn = document.getElementById("submitBtn");
-const message = document.getElementById("message");
-
-btn.disabled = true;
-btn.innerText = "Booking हो रही है...";
-
-const booking = {
-
-name: document.getElementById("name").value.trim(),
-
-phone: document.getElementById("phone").value.trim(),
-
-puja: document.getElementById("puja").value,
-
-date: document.getElementById("date").value,
-
-address: document.getElementById("address").value.trim(),
-
-status: "Pending",
-
-createdAt: firebase.firestore.FieldValue.serverTimestamp()
-
-};
-
-try {
-
-await db.collection("bookings").add(booking);
-
-message.style.color = "green";
-
-message.innerText =
-"🙏 आपकी Booking सफलतापूर्वक दर्ज हो गई है!";
-
-this.reset();
-
-} catch(error) {
-
-console.error(error);
-
-message.style.color = "red";
-
-message.innerText =
-"Booking नहीं हुई। कृपया दोबारा कोशिश करें।";
-
-} finally {
-
-btn.disabled = false;
-btn.innerText = "Submit Booking";
-
+const auth=firebase.auth(), db=firebase.firestore();
+let currentUser=null, currentRole=null, pujas=[];
+// शुरुआती पूजा सूची; वास्तविक शुल्क Admin Firebase में सेट करेगा।\nconst fallbackPujas=[
+ {id:"satyanarayan",name:"सत्यनारायण पूजा",description:"घर में सुख और समृद्धि के लिए।",price:0,samagriPrice:0},
+ {id:"grihpravesh",name:"गृह प्रवेश पूजा",description:"नए घर में शुभ और मंगलमय प्रवेश के लिए।",price:0,samagriPrice:0},
+ {id:"vivah",name:"विवाह पूजा",description:"विवाह संस्कार एवं वैदिक विधि के लिए।",price:0,samagriPrice:0},
+ {id:"rudrabhishek",name:"रुद्राभिषेक",description:"भगवान शिव की विशेष पूजा।",price:0,samagriPrice:0}
+];
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3500)}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderPujas(){
+ const list=$("pujaList"),sel=$("puja");
+ list.innerHTML=pujas.map(p=>`<article class="card"><h3>${safe(p.name)}</h3><p>${safe(p.description||"पूजा सेवा")}</p><p class="price">पूजा शुल्क: ${money(p.price)}</p><p class="note">सामग्री: ${money(p.samagriPrice)} (वैकल्पिक)</p><button onclick="choosePuja('${safe(p.id)}')">यह पूजा चुनें</button></article>`).join("");
+ const old=sel.value;sel.innerHTML='<option value="">पूजा चुनें</option>'+pujas.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join("");if(pujas.some(p=>p.id===old))sel.value=old;updatePrice();
 }
-
+function choosePuja(id){$("puja").value=id;updatePrice();$("booking").scrollIntoView({behavior:"smooth"})}
+function selectedPuja(){return pujas.find(p=>p.id===$("puja").value)}
+function updatePrice(){const p=selectedPuja();if(!p){$("priceSummary").textContent="पूजा चुनने पर शुल्क यहाँ दिखेगा।";return}const s=$("samagri").value==="yes"?Number(p.samagriPrice||0):0;$("priceSummary").textContent=`पूजा शुल्क: ${money(p.price)}  |  सामग्री शुल्क: ${money(s)}  |  कुल अनुमानित शुल्क: ${money(Number(p.price||0)+s)}`}
+$("puja").addEventListener("change",updatePrice);$("samagri").addEventListener("change",updatePrice);
+async function loadPujas(){
+ try{const snap=await db.collection("pujas").where("active","==",true).get();if(!snap.empty){pujas=snap.docs.map(d=>({id:d.id,...d.data()}));}else{pujas=fallbackPujas}}
+ catch(e){console.warn(e);pujas=fallbackPujas}
+ renderPujas();
+}
+function openAuth(mode){$("authModal").classList.remove("hidden");$("authTitle").textContent=mode==="signup"?"Customer Sign Up":"Login";$("authSubmit").textContent=mode==="signup"?"Account बनाएँ":"Login";$("authForm").dataset.mode=mode;$("authMessage").textContent=""}
+function closeAuth(){$("authModal").classList.add("hidden")}
+async function getRole(user){
+ const doc=await db.collection("users").doc(user.uid).get();
+ return doc.exists?(doc.data().role||"customer"):"customer";
+}
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();const mode=e.currentTarget.dataset.mode,email=$("authEmail").value.trim(),password=$("authPassword").value;
+ $("authSubmit").disabled=true;$("authMessage").textContent="कृपया प्रतीक्षा करें…";
+ try{
+  let cred;
+  if(mode==="signup"){
+   cred=await auth.createUserWithEmailAndPassword(email,password);
+   await db.collection("users").doc(cred.user.uid).set({email,role:"customer",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  }else{cred=await auth.signInWithEmailAndPassword(email,password)}
+  closeAuth();toast("Login सफल हुआ।");
+ }catch(err){$("authMessage").textContent=authError(err)}
+ finally{$("authSubmit").disabled=false}
 });
-
+function authError(e){const map={"auth/email-already-in-use":"यह Email पहले से इस्तेमाल हो रहा है।","auth/invalid-email":"Email सही नहीं है।","auth/weak-password":"Password कम से कम 6 अक्षर का रखें।","auth/user-not-found":"यह अकाउंट नहीं मिला।","auth/wrong-password":"Password सही नहीं है।","auth/invalid-credential":"Email या Password सही नहीं है।","permission-denied":"Firebase Rules अनुमति नहीं दे रहे।"};return map[e.code]||e.message||"Login में समस्या आई।"}
+async function logout(){try{await auth.signOut();toast("Logout हो गया।")}catch(e){toast(e.message)}}
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;currentRole=null;
+ if(user){try{currentRole=await getRole(user)}catch(e){console.error(e);currentRole="customer"}}
+ renderAccount();await renderHistory();
+ $("adminSection").classList.toggle("hidden",currentRole!=="admin");
+ $("panditSection").classList.toggle("hidden",currentRole!=="pandit");
+ if(currentRole==="admin")loadAdminBookings();
+ if(currentRole==="pandit")loadPanditBookings();
+});
+function renderAccount(){
+ $("accountInfo").textContent=currentUser?`लॉगिन: ${currentUser.email} | Role: ${currentRole||"customer"}`:"आप लॉगिन नहीं हैं।";
+ $("bookingNotice").textContent=currentUser?"आप लॉगिन हैं। बुकिंग सबमिट कर सकते हैं।":"बुकिंग करने के लिए पहले ग्राहक अकाउंट से लॉगिन करें।";
+}
+$("bookingForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser){openAuth("login");toast("पहले Login करें।");return}
+ const p=selectedPuja();if(!p){toast("कृपया पूजा चुनें।");return}
+ const btn=$("submitBtn");btn.disabled=true;btn.textContent="Booking हो रही है…";
+ const samagri=$("samagri").value==="yes",fee=Number(p.price||0),samagriFee=samagri?Number(p.samagriPrice||0):0;
+ const data={customerUid:currentUser.uid,customerEmail:currentUser.email,name:$("name").value.trim(),phone:$("phone").value.trim(),pujaId:p.id,puja:p.name,pujaFee:fee,samagriRequired:samagri,samagriFee,totalFee:fee+samagriFee,date:$("date").value,time:$("time").value,address:$("address").value.trim(),explainLanguage:$("explainLanguage").value,mantraLanguage:$("mantraLanguage").value,bookingStatus:"Pending",paymentStatus:"DUE",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+ try{await db.collection("bookings").add(data);$("bookingMessage").textContent="🙏 आपकी बुकिंग सफलतापूर्वक दर्ज हो गई है। भुगतान पूजा के बाद सीधे पंडित जी को करें।";e.currentTarget.reset();updatePrice();await renderHistory();toast("Booking दर्ज हो गई।")}
+ catch(err){console.error(err);$("bookingMessage").textContent="बुकिंग सेव नहीं हुई: "+authError(err)}
+ finally{btn.disabled=false;btn.textContent="Booking Submit करें"}
+});
+async function renderHistory(){
+ const box=$("historyList");if(!currentUser){box.innerHTML='<p class="note">अपनी बुकिंग देखने के लिए ग्राहक अकाउंट से लॉगिन करें।</p>';return}
+ try{const snap=await db.collection("bookings").where("customerUid","==",currentUser.uid).get();if(snap.empty){box.innerHTML="<p>अभी कोई बुकिंग नहीं है।</p>";return}
+ const docs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ box.innerHTML=docs.map(b=>`<article class="card booking-card"><h3>${safe(b.puja)}</h3><p>${safe(b.date||"")} | ${safe(b.time||"")}</p><p>कुल शुल्क: <b>${money(b.totalFee)}</b></p><p>बुकिंग: <span class="status">${safe(b.bookingStatus||"Pending")}</span> &nbsp; भुगतान: <span class="status ${(b.paymentStatus||"DUE")==="PAID"?"paid":"due"}">${safe(b.paymentStatus||"DUE")}</span></p><p class="note">पता: ${safe(b.address)}</p></article>`).join("");
+ }catch(e){box.innerHTML='<p class="note">बुकिंग हिस्ट्री लोड नहीं हुई। Firebase Rules जाँचें।</p>';console.error(e)}
+}
+async function loadAdminBookings(){
+ const box=$("adminBookings");box.innerHTML="लोड हो रहा है…";
+ try{const snap=await db.collection("bookings").get();if(snap.empty){box.innerHTML="<p>अभी कोई बुकिंग नहीं है।</p>";return}
+ const docs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ box.innerHTML=docs.map(b=>`<article class="card booking-card"><h3>${safe(b.puja)} — ${safe(b.name)}</h3><p>फोन: ${safe(b.phone)} | Email: ${safe(b.customerEmail)}</p><p>तारीख/समय: ${safe(b.date)} ${safe(b.time)}</p><p>पूजा: ${money(b.pujaFee)} | सामग्री: ${money(b.samagriFee)} | कुल: <b>${money(b.totalFee)}</b></p><p>सामग्री चाहिए: ${b.samagriRequired?"हाँ":"नहीं"} | भाषा: ${safe(b.explainLanguage)} / ${safe(b.mantraLanguage)}</p><p>बुकिंग स्थिति: <b>${safe(b.bookingStatus||"Pending")}</b> | भुगतान: <b>${safe(b.paymentStatus||"DUE")}</b></p><div class="actions"><select id="bs-${b.id}"><option ${b.bookingStatus==="Pending"?"selected":""}>Pending</option><option ${b.bookingStatus==="Accepted"?"selected":""}>Accepted</option><option ${b.bookingStatus==="Rejected"?"selected":""}>Rejected</option><option ${b.bookingStatus==="Completed"?"selected":""}>Completed</option></select><button onclick="saveBookingStatus('${b.id}')">Status Save</button><button class="${b.paymentStatus==="PAID"?"secondary":""}" onclick="setPayment('${b.id}','${b.paymentStatus==="PAID"?"DUE":"PAID"}')">${b.paymentStatus==="PAID"?"DUE करें":"PAID करें"}</button></div><p class="note">${safe(b.address)}</p></article>`).join("");
+ }catch(e){box.innerHTML='<p class="note">Admin booking list नहीं खुली। Admin role और Firestore Rules जाँचें।</p>';console.error(e)}
+}
+async function saveBookingStatus(id){try{const val=$("bs-"+id).value;await db.collection("bookings").doc(id).update({bookingStatus:val,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast("Booking status अपडेट हुआ।");loadAdminBookings()}catch(e){toast("अपडेट नहीं हुआ: "+authError(e))}}
+async function setPayment(id,status){if(currentRole!=="admin"){toast("केवल Admin भुगतान स्थिति बदल सकते हैं।");return}if(!confirm(`पेमेंट ${status} करना चाहते हैं?`))return;try{await db.collection("bookings").doc(id).update({paymentStatus:status,paymentUpdatedAt:firebase.firestore.FieldValue.serverTimestamp(),paymentUpdatedBy:currentUser.uid});toast("Payment status "+status+" हो गया।");loadAdminBookings()}catch(e){toast("Payment अपडेट नहीं हुआ: "+authError(e))}}
+$("pujaForm").addEventListener("submit",async e=>{e.preventDefault();if(currentRole!=="admin")return;const name=$("newPujaName").value.trim(),description=$("newPujaDesc").value.trim(),price=Number($("newPujaPrice").value),samagriPrice=Number($("newSamagriPrice").value);try{await db.collection("pujas").add({name,description,price,samagriPrice,active:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()});e.currentTarget.reset();toast("नई पूजा जोड़ दी गई।");await loadPujas()}catch(err){toast("पूजा सेव नहीं हुई: "+authError(err))}});
+async function loadPanditBookings(){
+ const box=$("panditBookings");box.innerHTML="<p class='note'>अभी पंडित के लिए बुकिंग असाइनमेंट स्क्रीन सेटअप की जा रही है।</p>";
+}
+$("date").min=new Date().toISOString().slice(0,10);
+loadPujas();
 </script>
-
 </body>
 </html>
