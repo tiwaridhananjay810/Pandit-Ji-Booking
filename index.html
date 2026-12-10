@@ -254,7 +254,8 @@ body>header,body>nav,body>main>.hero,body>main>#services,body>main>#booking,body
  </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script>
 document.addEventListener("error",async function(event){
  const img=event.target;
  if(!img||img.tagName!=="IMG"||img.dataset.wikiRetry==="1")return;
@@ -263,6 +264,7 @@ document.addEventListener("error",async function(event){
  try{
   const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+query)+"&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*";
   const response=await fetch(api);
+  if(!response.ok)throw new Error("Image search failed");
   const data=await response.json();
   const page=Object.values(data.query?.pages||{})[0];
   const imageUrl=page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url;
