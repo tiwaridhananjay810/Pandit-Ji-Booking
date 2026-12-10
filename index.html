@@ -243,7 +243,22 @@ body>header,body>nav,body>main>.hero,body>main>#services,body>main>#booking,body
  </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js">
+document.addEventListener("error",async function(event){
+ const img=event.target;
+ if(!img||img.tagName!=="IMG"||img.dataset.wikiRetry==="1")return;
+ img.dataset.wikiRetry="1";
+ const query=(img.alt||"Hindu deity").trim();
+ try{
+  const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+query)+"&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*";
+  const response=await fetch(api);
+  const data=await response.json();
+  const page=Object.values(data.query?.pages||{})[0];
+  const imageUrl=page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url;
+  if(imageUrl)img.src=imageUrl;
+ }catch(error){console.warn("Could not load matching Wikimedia photo",error);}
+},true);
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
