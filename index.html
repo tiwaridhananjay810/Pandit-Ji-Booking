@@ -74,14 +74,14 @@ body{overflow:hidden;height:100vh;height:100dvh}
 #sixApp .tag{font-size:17px;margin:12px 0;color:#fff6a8;text-shadow:0 0 12px #eaff00}
 #sixApp .banner{margin:15px auto;padding:14px;border:2px solid #fff000;border-radius:18px;background:#8e160dcc;box-shadow:0 0 14px #fff000,0 0 24px #20ff38;color:white;font-weight:800;max-width:420px}
 #sixApp .neonBtn{background:linear-gradient(90deg,#a71910,#df4c12);border:2px solid #fff000;color:#fff;padding:14px 24px;border-radius:30px;font-weight:900;box-shadow:0 0 10px #fff000,0 0 20px #29ff39;text-shadow:0 0 5px #fff}
-#sixApp .appHead{background:linear-gradient(110deg,#941b11,#d94316,#f4a629);color:white;border:2px solid #ffd83d;border-radius:18px;padding:14px;text-align:center;box-shadow:0 0 12px #ffe500,0 0 18px #39ff37}
+#sixApp .appHead{background:linear-gradient(110deg,#c90012,#ed1717);color:white;border:0;border-radius:12px;padding:14px;text-align:center;box-shadow:0 3px 10px #7b000033}
 #sixApp .appHead h2{margin:4px 0;font-size:22px}
 #sixApp .appHead small{color:#fff3ae}
 #sixApp .welcome{margin:14px 0;padding:20px 12px;text-align:center;border-radius:18px;background:linear-gradient(120deg,#fff0b0,#f6b94e);border:2px solid #f0a900;box-shadow:0 0 12px #ffdb00}
 #sixApp .welcome h2{margin:0 0 7px;color:#8c1c0e}
 #sixApp .screenTitle{text-align:center;color:#8f1d10;text-shadow:0 0 8px #ffe600;margin:20px 0 12px}
 #sixApp .quickGrid,#sixApp .photoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#sixApp .quickCard,#sixApp .photoCard{background:#fffdf4;border:2px solid #e9b53d;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 0 8px #ffdf00,0 4px 12px #69220b22}
+#sixApp .quickCard,#sixApp .photoCard{background:#fff;border:1px solid #eadede;border-radius:13px;overflow:hidden;text-align:center;box-shadow:0 3px 10px #00000012}
 #sixApp .quickCard img,#sixApp .photoCard img{width:100%;height:120px;object-fit:cover;background:#f6d58b}
 #sixApp #allPujaCards{display:block;width:100%;margin:8px auto 18px}
 #sixApp #allPujaCards #pujaList{display:block;width:100%;padding:0;margin:0}
@@ -104,7 +104,7 @@ body{overflow:hidden;height:100vh;height:100dvh}
 #sixApp .quickCard h3,#sixApp .photoCard h3{font-size:15px;margin:8px 4px;color:#8b2010}
 #sixApp .quickCard button,#sixApp .photoCard button{margin:4px 4px 10px;padding:9px 12px}
 #sixApp .payNote{margin:15px 0;padding:14px;border:2px solid #36bb42;border-radius:14px;background:#efffe4;text-align:center;font-weight:800;box-shadow:0 0 12px #3cff39}
-#sixApp .bottomNav{position:fixed;z-index:25;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:linear-gradient(90deg,#74150e,#b32613);padding:9px 3px calc(9px + env(safe-area-inset-bottom));border-top:2px solid #ffe342;box-shadow:0 0 15px #fff000}
+#sixApp .bottomNav{position:fixed;z-index:25;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#bd0012;padding:9px 3px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #f6c8c8;box-shadow:0 -2px 10px #00000018}
 #sixApp .bottomNav button{background:transparent;padding:5px 8px;font-size:12px;color:#fff6c7;box-shadow:none;border:0}
 #sixApp .bottomNav button span{display:block;font-size:19px}
 #sixApp .screen .backBtn{background:#fff0c3;color:#8b1b0e;border:1px solid #e7b83e;margin:4px 0 10px}
@@ -121,13 +121,13 @@ body>header,body>nav,body>main>.hero,body>main>#services,body>main>#booking,body
 </head>
 <body>
 <div id="sixApp">
- <section class="screen splash active" id="splashScreen">
+ <section class="screen splash" id="splashScreen">
   <div class="ganesha">🙏🐘🙏</div><div class="brand">PANDIT JI<br>BOOKING</div>
   <div class="tag">|| धर्म • भक्ति • सेवा ||</div>
   <div class="banner">सही पंडित, सही पूजा,<br>अब घर बैठे बुक करें</div><div style="font-size:48px;text-shadow:0 0 15px #fff000">ॐ</div>
   <button class="neonBtn" onclick="showScreen('homeScreen')">शुरू करें →</button><p>Loading श्रद्धा • सेवा • विश्वास</p>
  </section>
- <section class="screen" id="homeScreen">
+ <section class="screen active" id="homeScreen">
   <div class="appHead"><div class="topline"><button class="secondary" onclick="showScreen('accountScreen')">☰</button><h2>PANDIT JI BOOKING</h2><button class="secondary" onclick="showScreen('accountScreen')">🔔</button></div><small>📞 7603085003</small></div>
   <div class="welcome"><h2>🙏 आपका स्वागत है 🙏</h2><b>धार्मिक पूजा बुकिंग ऐप में</b><p>हिंदी ▾ &nbsp; | &nbsp; বাংলা &nbsp; | &nbsp; English</p></div>
   <h2 class="screenTitle">🪔 हमारी पूजा सेवाएँ 🪔</h2><div class="quickGrid" id="homePujaCards">
@@ -148,7 +148,7 @@ body>header,body>nav,body>main>.hero,body>main>#services,body>main>#booking,body
  <section class="screen" id="reviewScreen"><button class="backBtn" onclick="showScreen('bookingScreen')">← वापस</button><div class="appHead"><h2>बुकिंग की समीक्षा</h2></div><div class="successBox"><h2>आपकी पूजा बुकिंग की जानकारी</h2><p>नाम, पूजा, तारीख, समय और पता सब सही जाँच लें।</p><p>कोई Advance Payment नहीं। भुगतान पूजा के बाद सीधे पंडित जी को होगा।</p><button class="neonBtn" onclick="showScreen('bookingScreen')">जानकारी जाँचें</button></div></section>
  <section class="screen" id="successScreen"><div class="successBox"><div class="successMark">✓</div><h2>Booking Confirmed!</h2><p>आपकी बुकिंग सफलतापूर्वक दर्ज हुई।</p><p>भुगतान पूजा के बाद सीधे पंडित जी को करें।</p><button class="neonBtn" onclick="showScreen('accountScreen')">मेरी बुकिंग देखें</button><button class="backBtn" onclick="showScreen('homeScreen')">Home</button></div></section>
  <section class="screen" id="accountScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← Home</button><div class="appHead"><h2>My Account / मेरी बुकिंग</h2><small>Login • Booking History • Support</small></div><div id="accountMount"></div><div id="historyMount"></div><div class="payNote">Customer Support: <a href="tel:7603085003">7603085003 — Call Now</a></div></section>
- <div class="bottomNav" style="display:none"><button onclick="showScreen('homeScreen')"><span>🏠</span>Home</button><button onclick="showScreen('bookingScreen')"><span>🪔</span>Bookings</button><button onclick="showScreen('accountScreen')"><span>👤</span>Profile</button><button onclick="showScreen('homeScreen')"><span>☰</span>More</button></div>
+ <div class="bottomNav" style="display:flex"><button onclick="showScreen('homeScreen')"><span>🏠</span>Home</button><button onclick="showScreen('bookingScreen')"><span>🪔</span>Bookings</button><button onclick="showScreen('accountScreen')"><span>👤</span>Profile</button><button onclick="showScreen('homeScreen')"><span>☰</span>More</button></div>
 </div>
 <header>
   <div class="brand-mark">🙏 🪔 🙏</div>
