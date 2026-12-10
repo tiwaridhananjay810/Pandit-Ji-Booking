@@ -83,6 +83,14 @@ body{overflow:hidden;height:100vh;height:100dvh}
 #sixApp .quickGrid,#sixApp .photoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #sixApp .quickCard,#sixApp .photoCard{background:#fffdf4;border:2px solid #e9b53d;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 0 8px #ffdf00,0 4px 12px #69220b22}
 #sixApp .quickCard img,#sixApp .photoCard img{width:100%;height:120px;object-fit:cover;background:#f6d58b}
+#sixApp #allPujaCards{display:block;width:100%;margin:8px auto 18px}
+#sixApp #allPujaCards #pujaList{display:block;width:100%;padding:0;margin:0}
+#sixApp #allPujaCards .pujaPhotoCard{display:grid;grid-template-columns:116px minmax(0,1fr);gap:11px;align-items:center;margin:12px 0;padding:10px;background:linear-gradient(120deg,#fff9d9 0%,#ffe3a1 48%,#e4ffd9 100%);border:2px solid #ffca28;border-radius:19px;box-shadow:0 0 10px #ffe600,0 0 18px #43ff55,0 5px 14px #67210c33}
+#sixApp #allPujaCards .pujaPhoto{width:116px;height:128px;object-fit:cover;border-radius:14px;border:3px solid #ffe84d;animation:pujaPhotoGlow 2s ease-in-out infinite alternate}
+#sixApp #allPujaCards .pujaInfo h3{font-size:16px;color:#861b0d}
+#sixApp #allPujaCards .pujaInfo .price{font-size:16px;color:#147b28}
+#sixApp #allPujaCards .pujaInfo .price strong{font-size:19px}
+@media(max-width:360px){#sixApp #allPujaCards .pujaPhotoCard{grid-template-columns:94px minmax(0,1fr)}#sixApp #allPujaCards .pujaPhoto{width:94px;height:118px}}
 #sixApp .pujaPhotoCard{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:stretch;margin:10px 0;padding:9px;background:linear-gradient(135deg,#fffdf2,#fff0bd 55%,#e9ffd9);border:2px solid #f3c52f;border-radius:18px;box-shadow:0 0 10px #ffe600,0 0 17px #49ff57,0 5px 14px #6a270c22;overflow:hidden}
 #sixApp .pujaPhotoCard .pujaPhoto{width:112px;height:100%;min-height:142px;max-height:190px;object-fit:cover;border-radius:13px;border:2px solid #ffe34b;animation:pujaPhotoGlow 2.8s ease-in-out infinite alternate;filter:saturate(1.12)}
 #sixApp .pujaInfo{text-align:left;min-width:0;padding:2px 3px}
@@ -129,6 +137,9 @@ body>header,body>nav,body>main>.hero,body>main>#services,body>main>#booking,body
    <article class="quickCard"><img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80" alt="Havan"><h3>शांति पाठ</h3><button class="neonBtn" onclick="showScreen('bookingScreen')">Book Now</button></article>
   </div>
   <div class="payNote">🛡️ Payment सिर्फ पूजा के बाद<br>(Cash / UPI / Online) — कोई Advance नहीं</div>
+  <h2 class="galleryHeading">🪔 हमारी सभी पूजा सेवाएँ — हर पूजा ₹100 से 🪔</h2>
+  <p class="note" style="text-align:center">फोटो बाईं ओर • पूजा का नाम और बुकिंग दाईं ओर • कीमत आप बाद में बदल सकते हैं</p>
+  <div id="allPujaCards"></div>
   <h2 class="galleryHeading">🙏 सभी भगवानों के दर्शन और पूजा बुकिंग 🙏</h2><div class="photoGrid" id="deityGallery"></div>
   <h2 class="galleryHeading">🛕 भारत के प्रमुख मंदिर 🛕</h2><div class="photoGrid" id="templeGallery"></div>
   <button class="neonBtn" style="width:100%;margin-top:16px" onclick="showScreen('bookingScreen')">पूजा बुकिंग करें</button>
@@ -420,7 +431,7 @@ function showScreen(id){
 })();
 function moveAppParts(){
  const puja=$("pujaList"),form=$("bookingForm"),hist=$("historyList"),account=$("accountPanel");
- if(puja)$("homePujaCards").appendChild(puja);
+ if(puja)$("allPujaCards").appendChild(puja);
  if(form)$("bookingMount").appendChild(form);
  if(account)$("accountMount").appendChild(account);
  if(hist)$("historyMount").appendChild(hist);
