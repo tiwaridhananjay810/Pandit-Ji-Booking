@@ -178,7 +178,8 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
 let currentUser=null, currentRole=null, pujas=[];
-// शुरुआती पूजा सूची; वास्तविक शुल्क Admin Firebase में सेट करेगा।\nconst fallbackPujas=[
+// शुरुआती पूजा सूची; वास्तविक शुल्क Admin Firebase में सेट करेगा।
+const fallbackPujas=[
  {id:"satyanarayan",name:"सत्यनारायण पूजा",description:"घर में सुख और समृद्धि के लिए।",price:0,samagriPrice:0},
  {id:"grihpravesh",name:"गृह प्रवेश पूजा",description:"नए घर में शुभ और मंगलमय प्रवेश के लिए।",price:0,samagriPrice:0},
  {id:"vivah",name:"विवाह पूजा",description:"विवाह संस्कार एवं वैदिक विधि के लिए।",price:0,samagriPrice:0},
@@ -266,7 +267,7 @@ $("pujaForm").addEventListener("submit",async e=>{e.preventDefault();if(currentR
 async function loadPanditBookings(){
  const box=$("panditBookings");box.innerHTML="<p class='note'>अभी पंडित के लिए बुकिंग असाइनमेंट स्क्रीन सेटअप की जा रही है।</p>";
 }
-$("date").min=new Date().toISOString().slice(0,10);
+$("date").min=(()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)})();
 loadPujas();
 </script>
 </body>
