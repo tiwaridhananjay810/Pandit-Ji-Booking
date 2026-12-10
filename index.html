@@ -580,6 +580,22 @@ function renderPhotoGalleries(){
 moveAppParts();renderPhotoGalleries();
 loadPujas();
 setTimeout(()=>showScreen("homeScreen"),2200);
+
+// Make every function used by HTML onclick attributes explicitly available to the browser.
+Object.assign(window,{
+ showScreen,choosePuja,setSamagri,confirmBooking,openAuth,closeAuth,logout,
+ saveBookingStatus,setPayment
+});
+
+// Show real JavaScript failures on the page instead of leaving taps apparently unresponsive.
+window.addEventListener("error",event=>{
+ console.error("App JavaScript error:",event.error||event.message);
+ if(typeof toast==="function")toast("ऐप में तकनीकी समस्या: "+(event.message||"कृपया पेज रीफ्रेश करें"));
+});
+window.addEventListener("unhandledrejection",event=>{
+ console.error("App async error:",event.reason);
+ if(typeof toast==="function")toast("ऑपरेशन पूरा नहीं हुआ। Firebase/Internet जाँचें।");
+});
 </script>
 </body>
 </html>
