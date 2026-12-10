@@ -211,6 +211,19 @@ body>header,body>nav,body>main,body>footer{display:none!important}
 #sixApp #accountScreen #accountPanel,#sixApp #accountScreen #historyList{margin:8px!important}
 @media(max-height:740px){#sixApp #homeScreen .welcome{height:135px!important;min-height:135px!important}#sixApp #homeScreen .quickCard img{height:78px!important}}
 
+
+/* Screenshot match: booking samagri selection cards */
+#sixApp .samagriChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 12px}
+#sixApp .samagriChoice{min-height:76px;padding:10px 6px;border:1.5px solid #d9b978;border-radius:12px;background:#fff8e9;color:#482016;font-size:14px;line-height:1.5}
+#sixApp .samagriChoice.selected{border:2px solid #e36a12;background:#fff0d4;box-shadow:0 0 0 2px #ffdf9a}
+#sixApp .samagriChoice b{color:#bd170d;font-size:16px}
+#sixApp #bookingScreen .bookingPujaPreview{grid-template-columns:82px minmax(0,1fr);min-height:76px}
+#sixApp #bookingScreen .bookingPujaPreview img{width:82px;height:66px}
+#sixApp #bookingScreen .appHead h2,#sixApp #reviewScreen .appHead h2,#sixApp #accountScreen .appHead h2{font-size:19px}
+#sixApp #reviewScreen .reviewCard{box-shadow:none}
+#sixApp #accountScreen #accountPanel{background:#fff;border:1px solid #ead5c8}
+#sixApp #accountScreen .payNote{margin:12px}
+
 </style>
 </head>
 <body>
@@ -237,7 +250,7 @@ body>header,body>nav,body>main,body>footer{display:none!important}
  <section class="screen" id="bookingScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← वापस</button><div class="appHead"><h2>🙏 पूजा बुकिंग</h2><small>पूजा की तारीख, समय और भाषा चुनें</small></div><div id="bookingPujaPreview" class="bookingPujaPreview"><img id="bookingPujaImage" alt="चुनी हुई पूजा"><div><h3 id="bookingPujaName">पूजा चुनें</h3><strong id="bookingPujaPrice">₹100</strong></div></div><div id="bookingMount"></div></section>
  <section class="screen" id="reviewScreen"><button class="backBtn" onclick="showScreen('bookingScreen')">← वापस</button><div class="appHead"><h2>बुकिंग की समीक्षा</h2></div><div id="reviewMount" class="reviewCard"></div><button id="confirmBookingBtn" class="neonBtn" onclick="confirmBooking()">☑ कन्फर्म करें</button><p class="note" style="text-align:center">कोई एडवांस पेमेंट नहीं। भुगतान पूजा के बाद होगा।</p></section>
  <section class="screen" id="successScreen"><div class="successBox"><div class="successMark">✓</div><h2>Booking Successful!</h2><p>आपकी पूजा बुक हो गई है।</p><div id="successBookingId" class="total">Booking ID —</div><p>⌛ स्थिति: Pending</p><p>हम जल्द ही पंडित जी से संपर्क कर आपको अपडेट देंगे।</p><button class="neonBtn" onclick="showScreen('homeScreen')">⌂ होम पर जाएँ</button></div></section>
- <section class="screen" id="accountScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← Home</button><div class="appHead"><h2>My Account / मेरी बुकिंग</h2><small>Login • Booking History • Support</small></div><div id="accountMount"></div><div id="historyMount"></div><div class="payNote">Customer Support: <a href="tel:7603085003">7603085003 — Call Now</a></div></section>
+ <section class="screen" id="accountScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← Home</button><div class="appHead"><h2>👤 मेरा खाता</h2><small>प्रोफ़ाइल • बुकिंग • सहायता</small></div><div id="accountMount"></div><div id="historyMount"></div><div class="payNote">Customer Support: <a href="tel:7603085003">7603085003 — Call Now</a></div></section>
  <div class="bottomNav"><button onclick="showScreen('homeScreen')"><span>🏠</span>Home</button><button onclick="showScreen('bookingScreen')"><span>🪔</span>Bookings</button><button onclick="showScreen('accountScreen')"><span>👤</span>Profile</button><button onclick="showScreen('homeScreen')"><span>☰</span>More</button></div>
 </div>
 <header>
@@ -286,8 +299,12 @@ body>header,body>nav,body>main,body>footer{display:none!important}
         <select id="mantraLanguage"><option>Sanskrit</option><option>Hindi</option><option>Bengali</option><option>Gujarati</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Nepali</option><option>Marwari</option><option>Odia</option><option>Assamese</option><option>English</option></select>
       </div>
     </div>
-    <label for="samagri">पूजा सामग्री</label>
-    <select id="samagri"><option value="no">नहीं, सामग्री की व्यवस्था मैं स्वयं करूँगा</option><option value="yes">हाँ, पंडित जी सामग्री लेकर आएँ</option></select>
+    <label>पूजा सामग्री (वैकल्पिक)</label>
+    <div class="samagriChoices">
+      <button type="button" class="samagriChoice selected" id="samagriNo" onclick="setSamagri('no')">🪔 बिना सामग्री<br><b>₹0</b></button>
+      <button type="button" class="samagriChoice" id="samagriYes" onclick="setSamagri('yes')">🧺 सामग्री सहित<br><b>+₹500</b></button>
+    </div>
+    <select id="samagri" class="hidden" aria-hidden="true"><option value="no">नहीं, सामग्री की व्यवस्था मैं स्वयं करूँगा</option><option value="yes">हाँ, पंडित जी सामग्री लेकर आएँ</option></select>
     <div class="total" id="priceSummary">पूजा शुल्क: कीमत लोड हो रही है…</div>
     <p class="note">कोई एडवांस पेमेंट नहीं। पूजा के बाद पंडित जी को सीधे नकद या UPI/बैंक ट्रांसफर से भुगतान करें। PAID / DUE की पुष्टि केवल एडमिन करेंगे।</p>
     <button type="submit" id="submitBtn">Booking Submit करें</button>
@@ -422,6 +439,7 @@ function renderPujas(){
 function renderHomeCards(){const box=$("homePujaCards");if(!box)return;const ids=["satyanarayan","grihpravesh","vivah","rudrabhishek"];const featured=ids.map(id=>pujas.find(p=>p.id===id)).filter(Boolean);box.innerHTML=featured.map(p=>'<article class="quickCard"><img loading="lazy" src="'+commonsFile(p.image||"Lord Ganesh idol of Hindu God.jpg")+'" alt="'+safe(p.name)+'"><h3>'+safe(p.name)+'</h3><b class="price">'+money(p.price??100)+'</b><br><button onclick="choosePuja(\''+safe(p.id)+'\')">Book Now</button></article>').join("");}
 function updateBookingPreview(){const p=selectedPuja(),img=$("bookingPujaImage");if(!img)return;if(!p){$("bookingPujaName").textContent="पूजा चुनें";$("bookingPujaPrice").textContent="₹100";img.src=commonsFile("Lord Ganesh idol of Hindu God.jpg");return;}$("bookingPujaName").textContent=p.name;$("bookingPujaPrice").textContent=money(p.price??100);img.src=commonsFile(p.image||"Lord Ganesh idol of Hindu God.jpg");}
 function choosePuja(id){if(!pujas.some(p=>p.id===id)){toast("यह पूजा सूची में नहीं मिली।");return;} $("puja").value=id;updatePrice();updateBookingPreview();showScreen("bookingScreen");setTimeout(()=>{$("puja").focus({preventScroll:true});},360);}
+function setSamagri(value){$("samagri").value=value;$("samagriNo").classList.toggle("selected",value==="no");$("samagriYes").classList.toggle("selected",value==="yes");updatePrice()}
 function selectedPuja(){return pujas.find(p=>p.id===$("puja").value)}
 function updatePrice(){const p=selectedPuja();if(!p){$("priceSummary").textContent="पूजा चुनने पर शुल्क यहाँ दिखेगा।";return}const s=$("samagri").value==="yes"?Number(p.samagriPrice||0):0;$("priceSummary").textContent=`पूजा शुल्क: ${money(p.price)}  |  सामग्री शुल्क: ${money(s)}  |  कुल अनुमानित शुल्क: ${money(Number(p.price||0)+s)}`}
 $("puja").addEventListener("change",()=>{updatePrice();updateBookingPreview()});$("samagri").addEventListener("change",updatePrice);
