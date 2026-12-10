@@ -135,6 +135,9 @@ body{overflow:hidden;height:100vh;height:100dvh}
 #sixApp .screen .card{box-shadow:0 0 9px #ffdf00,0 4px 12px #66220b18}
 body>header,body>nav,body>main,body>footer{display:none!important}
 @media(min-width:700px){#sixApp .quickGrid,#sixApp .photoGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#sixApp .quickCard img,#sixApp .photoCard img{height:145px}}
+
+/* Reference design refinements */
+#sixApp{background:#fff3df}#sixApp .screen{background:#fffaf5;padding:0 0 88px;max-width:430px}#sixApp .screen .appHead{position:sticky;top:0;z-index:5;border-radius:0;background:linear-gradient(100deg,#a9000b,#d71912);padding:16px 14px;color:#fff}#sixApp .screen .appHead h2{color:#fff}#sixApp #homeScreen{background:#fff0d7}#sixApp #homeScreen .welcome{margin:0;border:0;border-radius:0;min-height:175px;padding:28px 12px;background:linear-gradient(#6c160a66,#6c160a66),url('https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=85') center/cover;color:#fff;text-shadow:0 2px 5px #321}#sixApp #homeScreen .welcome h2{color:#ffe34e;font-size:26px}#sixApp #homeScreen .welcome p{display:inline-block;background:#fff;color:#311;padding:7px 18px;border-radius:24px;text-shadow:none;font-weight:700}#sixApp #homeScreen .quickGrid{padding:0 10px;gap:9px}#sixApp #homeScreen .quickCard{border:1px solid #e6b96b;border-radius:15px;background:#fff8e9}#sixApp #homeScreen .quickCard img{height:112px}#sixApp #homeScreen .payNote{margin:12px 10px;background:#fff2a9;border-color:#b8a022}#sixApp #bookingScreen form{margin:0;border:0;border-radius:0;box-shadow:none;padding:14px;background:#fffaf7}#sixApp #bookingScreen input,#sixApp #bookingScreen select,#sixApp #bookingScreen textarea{border:1.5px solid #d4c4d2;border-radius:10px;background:#fff;padding:11px}#sixApp #bookingScreen #submitBtn{width:100%;background:linear-gradient(90deg,#ff6b00,#ff3b00);font-size:19px;border-radius:13px}#sixApp #bookingScreen .bookingPujaPreview{margin:10px;border:1px solid #e4b36b;background:#fff4df}#sixApp #reviewScreen .reviewCard{margin:14px;padding:14px;background:#fff;border:1px solid #e8c9b5;border-radius:14px}#sixApp #reviewScreen .reviewLine{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #f0dfd7;padding:9px 0}#sixApp #successScreen{background:radial-gradient(circle,#fff8c8,#ffdf8b 60%,#f7a12a);text-align:center;padding-top:18vh}#sixApp #successScreen .successBox{background:transparent;box-shadow:none;border:0}#sixApp #successScreen .successMark{width:96px;height:96px;border-radius:50%;background:#159447;color:white;font-size:65px;line-height:96px;margin:0 auto 20px;border:7px solid #ffe36a}#sixApp #successScreen h2{color:#087a32;font-size:27px}#sixApp #accountScreen #accountPanel,#sixApp #accountScreen #historyList{margin:12px}#sixApp .bottomNav{background:#b9000c;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -148,7 +151,7 @@ body>header,body>nav,body>main,body>footer{display:none!important}
  </section>
  <section class="screen" id="homeScreen">
   <div class="appHead"><div class="topline"><button class="secondary" onclick="showScreen('accountScreen')">☰</button><h2>PANDIT JI BOOKING</h2><button class="secondary" onclick="showScreen('accountScreen')">🔔</button></div><small>📞 7603085003</small></div>
-  <div class="welcome"><h2>🙏 आपका स्वागत है 🙏</h2><b>धार्मिक पूजा बुकिंग ऐप में</b><p>हिंदी ▾ &nbsp; | &nbsp; বাংলা &nbsp; | &nbsp; English</p></div>
+  <div class="welcome"><h2>🙏 आपका स्वागत है 🙏</h2><b>धार्मिक पूजा बुकिंग ऐप में</b><p>🌐 हिंदी ▾</p></div>
   <h2 class="screenTitle">🪔 हमारी पूजा सेवाएँ 🪔</h2><div class="quickGrid" id="homePujaCards"></div>
   <div class="payNote">🛡️ Payment सिर्फ पूजा के बाद<br>(Cash / UPI / Online) — कोई Advance नहीं</div>
   <h2 class="galleryHeading">🪔 हमारी सभी पूजा सेवाएँ — हर पूजा ₹100 से 🪔</h2>
@@ -159,8 +162,8 @@ body>header,body>nav,body>main,body>footer{display:none!important}
   <button class="neonBtn" style="width:100%;margin-top:16px" onclick="showScreen('bookingScreen')">पूजा बुकिंग करें</button>
  </section>
  <section class="screen" id="bookingScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← वापस</button><div class="appHead"><h2>🙏 पूजा बुकिंग</h2><small>पूजा की तारीख, समय और भाषा चुनें</small></div><div id="bookingPujaPreview" class="bookingPujaPreview"><img id="bookingPujaImage" alt="चुनी हुई पूजा"><div><h3 id="bookingPujaName">पूजा चुनें</h3><strong id="bookingPujaPrice">₹100</strong></div></div><div id="bookingMount"></div></section>
- <section class="screen" id="reviewScreen"><button class="backBtn" onclick="showScreen('bookingScreen')">← वापस</button><div class="appHead"><h2>बुकिंग की समीक्षा</h2></div><div class="successBox"><h2>आपकी पूजा बुकिंग की जानकारी</h2><p>नाम, पूजा, तारीख, समय और पता सब सही जाँच लें।</p><p>कोई Advance Payment नहीं। भुगतान पूजा के बाद सीधे पंडित जी को होगा।</p><button class="neonBtn" onclick="showScreen('bookingScreen')">जानकारी जाँचें</button></div></section>
- <section class="screen" id="successScreen"><div class="successBox"><div class="successMark">✓</div><h2>Booking Confirmed!</h2><p>आपकी बुकिंग सफलतापूर्वक दर्ज हुई।</p><p>भुगतान पूजा के बाद सीधे पंडित जी को करें।</p><button class="neonBtn" onclick="showScreen('accountScreen')">मेरी बुकिंग देखें</button><button class="backBtn" onclick="showScreen('homeScreen')">Home</button></div></section>
+ <section class="screen" id="reviewScreen"><button class="backBtn" onclick="showScreen('bookingScreen')">← वापस</button><div class="appHead"><h2>बुकिंग की समीक्षा</h2></div><div id="reviewMount" class="reviewCard"></div><button id="confirmBookingBtn" class="neonBtn" onclick="confirmBooking()">☑ कन्फर्म करें</button><p class="note" style="text-align:center">कोई एडवांस पेमेंट नहीं। भुगतान पूजा के बाद होगा।</p></section>
+ <section class="screen" id="successScreen"><div class="successBox"><div class="successMark">✓</div><h2>Booking Successful!</h2><p>आपकी पूजा बुक हो गई है।</p><div id="successBookingId" class="total">Booking ID —</div><p>⌛ स्थिति: Pending</p><p>हम जल्द ही पंडित जी से संपर्क कर आपको अपडेट देंगे।</p><button class="neonBtn" onclick="showScreen('homeScreen')">⌂ होम पर जाएँ</button></div></section>
  <section class="screen" id="accountScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← Home</button><div class="appHead"><h2>My Account / मेरी बुकिंग</h2><small>Login • Booking History • Support</small></div><div id="accountMount"></div><div id="historyMount"></div><div class="payNote">Customer Support: <a href="tel:7603085003">7603085003 — Call Now</a></div></section>
  <div class="bottomNav"><button onclick="showScreen('homeScreen')"><span>🏠</span>Home</button><button onclick="showScreen('bookingScreen')"><span>🪔</span>Bookings</button><button onclick="showScreen('accountScreen')"><span>👤</span>Profile</button><button onclick="showScreen('homeScreen')"><span>☰</span>More</button></div>
 </div>
@@ -300,7 +303,7 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
-let currentUser=null, currentRole=null, pujas=[];
+let currentUser=null, currentRole=null, pujas=[], pendingBookingData=null;
 // शुरुआती पूजा सूची; वास्तविक शुल्क Admin Firebase में सेट करेगा।
 const fallbackPujas=[
  {id:"satyanarayan",name:"सत्यनारायण पूजा",description:"घर में सुख और समृद्धि के लिए।",price:100,samagriPrice:0,image:"Lord Ganesh idol of Hindu God.jpg"},
@@ -342,6 +345,8 @@ function renderPujas(){
  list.innerHTML=pujas.map(p=>{const photo=commonsFile(p.image||"Lord Ganesh idol of Hindu God.jpg");return `<article class="card pujaPhotoCard"><img class="pujaPhoto" loading="lazy" referrerpolicy="no-referrer" src="${photo}" alt="${safe(p.name)}" onerror="this.onerror=null;this.src=commonsFile('Lord Ganesh idol of Hindu God.jpg')"><div class="pujaInfo"><h3>${safe(p.name)}</h3><p>${safe(p.description||"पूजा सेवा")}</p><p class="price">पूजा शुल्क: <strong>${money(p.price??100)}</strong></p><p class="note">सामग्री: ${money(p.samagriPrice)} (वैकल्पिक)</p><button class="neonBtn" onclick="choosePuja('${safe(p.id)}')">🙏 पूजा बुक करें</button></div></article>`}).join("");
  const old=sel.value;sel.innerHTML='<option value="">पूजा चुनें</option>'+pujas.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join("");if(pujas.some(p=>p.id===old))sel.value=old;updatePrice();
 }
+
+function renderHomeCards(){const box=$("homePujaCards");if(!box)return;const ids=["satyanarayan","grihpravesh","vivah","rudrabhishek"];const featured=ids.map(id=>pujas.find(p=>p.id===id)).filter(Boolean);box.innerHTML=featured.map(p=>'<article class="quickCard"><img loading="lazy" src="'+commonsFile(p.image||"Lord Ganesh idol of Hindu God.jpg")+'" alt="'+safe(p.name)+'"><h3>'+safe(p.name)+'</h3><b class="price">'+money(p.price??100)+'</b><br><button onclick="choosePuja(\''+safe(p.id)+'\')">Book Now</button></article>').join("");}
 function updateBookingPreview(){const p=selectedPuja(),img=$("bookingPujaImage");if(!img)return;if(!p){$("bookingPujaName").textContent="पूजा चुनें";$("bookingPujaPrice").textContent="₹100";img.src=commonsFile("Lord Ganesh idol of Hindu God.jpg");return;}$("bookingPujaName").textContent=p.name;$("bookingPujaPrice").textContent=money(p.price??100);img.src=commonsFile(p.image||"Lord Ganesh idol of Hindu God.jpg");}
 function choosePuja(id){if(!pujas.some(p=>p.id===id)){toast("यह पूजा सूची में नहीं मिली।");return;} $("puja").value=id;updatePrice();updateBookingPreview();showScreen("bookingScreen");setTimeout(()=>{$("puja").focus({preventScroll:true});},360);}
 function selectedPuja(){return pujas.find(p=>p.id===$("puja").value)}
@@ -349,7 +354,7 @@ function updatePrice(){const p=selectedPuja();if(!p){$("priceSummary").textConte
 $("puja").addEventListener("change",()=>{updatePrice();updateBookingPreview()});$("samagri").addEventListener("change",updatePrice);
 async function loadPujas(){
  pujas=fallbackPujas.map(p=>({...p}));
- renderPujas();
+ renderPujas();renderHomeCards();
  try{
   const snap=await db.collection("pujas").where("active","==",true).get();
   snap.docs.forEach(d=>{const saved={id:d.id,...d.data()};const i=pujas.findIndex(p=>p.id===d.id||p.id===saved.id);if(i>=0)pujas[i]={...pujas[i],...saved,image:saved.image||pujas[i].image};else pujas.push(saved)});
@@ -396,10 +401,12 @@ $("bookingForm").addEventListener("submit",async e=>{
  const btn=$("submitBtn");btn.disabled=true;btn.textContent="Booking हो रही है…";
  const samagri=$("samagri").value==="yes",fee=Number(p.price||0),samagriFee=samagri?Number(p.samagriPrice||0):0;
  const data={customerUid:currentUser.uid,customerEmail:currentUser.email,name:$("name").value.trim(),phone:$("phone").value.trim(),pujaId:p.id,puja:p.name,pujaFee:fee,samagriRequired:samagri,samagriFee,totalFee:fee+samagriFee,date:$("date").value,time:$("time").value,address:$("address").value.trim(),explainLanguage:$("explainLanguage").value,mantraLanguage:$("mantraLanguage").value,bookingStatus:"Pending",paymentStatus:"DUE",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
- try{await db.collection("bookings").add(data);$("bookingMessage").textContent="🙏 आपकी बुकिंग सफलतापूर्वक दर्ज हो गई है। भुगतान पूजा के बाद सीधे पंडित जी को करें।";showScreen("successScreen");e.currentTarget.reset();updatePrice();await renderHistory();toast("Booking दर्ज हो गई।")}
+ try{pendingBookingData=data;const lines=[["पूजा",data.puja],["पूजा फीस",money(data.pujaFee)],["पूजा सामग्री",money(data.samagriFee)],["कुल राशि",money(data.totalFee)],["भाषा",data.explainLanguage],["मंत्र भाषा",data.mantraLanguage],["तारीख",data.date],["समय",data.time],["पता",data.address],["नाम",data.name],["मोबाइल",data.phone]];$("reviewMount").innerHTML=lines.map(x=>'<div class="reviewLine"><span>'+safe(x[0])+'</span><b>'+safe(x[1])+'</b></div>').join("");showScreen("reviewScreen")}
  catch(err){console.error(err);$("bookingMessage").textContent="बुकिंग सेव नहीं हुई: "+authError(err)}
  finally{btn.disabled=false;btn.textContent="Booking Submit करें"}
 });
+
+async function confirmBooking(){if(!currentUser||!pendingBookingData){toast("पहले बुकिंग जानकारी भरें।");return}const btn=$("confirmBookingBtn");btn.disabled=true;btn.textContent="सेव हो रहा है…";try{const ref=await db.collection("bookings").add(pendingBookingData);$("successBookingId").textContent="Booking ID: "+ref.id;$("bookingForm").reset();pendingBookingData=null;updatePrice();showScreen("successScreen");await renderHistory();toast("Booking दर्ज हो गई।")}catch(err){toast("बुकिंग सेव नहीं हुई: "+authError(err))}finally{btn.disabled=false;btn.textContent="☑ कन्फर्म करें"}}
 async function renderHistory(){
  const box=$("historyList");if(!currentUser){box.innerHTML='<p class="note">अपनी बुकिंग देखने के लिए ग्राहक अकाउंट से लॉगिन करें।</p>';return}
  try{const snap=await db.collection("bookings").where("customerUid","==",currentUser.uid).get();if(snap.empty){box.innerHTML="<p>अभी कोई बुकिंग नहीं है।</p>";return}
