@@ -391,8 +391,18 @@ const firebaseConfig = {
  appId:"1:508973447362:web:55158b367a6d88de08a35b",
  measurementId:"G-RYV9YPC3QE"
 };
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.firestore();
+let auth=null, db=null, firebaseReady=false;
+try {
+ if(!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
+  throw new Error("Firebase SDK लोड नहीं हुआ");
+ }
+ if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+ auth=firebase.auth(); db=firebase.firestore(); firebaseReady=true;
+} catch(initError) {
+ console.error("Firebase initialization failed:",initError);
+ toast("सर्वर से कनेक्शन नहीं हुआ। इंटरनेट जाँचकर Reload करें।");
+ // ऐप की स्क्रीन और नेविगेशन Firebase के बिना भी खुलेंगे।
+}
 let currentUser=null, currentRole=null, pujas=[], pendingBookingData=null;
 // शुरुआती पूजा सूची; वास्तविक शुल्क Admin Firebase में सेट करेगा।
 const fallbackPujas=[
@@ -473,7 +483,7 @@ $("authForm").addEventListener("submit",async e=>{
 });
 function authError(e){const map={"auth/email-already-in-use":"यह Email पहले से इस्तेमाल हो रहा है।","auth/invalid-email":"Email सही नहीं है।","auth/weak-password":"Password कम से कम 6 अक्षर का रखें।","auth/user-not-found":"यह अकाउंट नहीं मिला।","auth/wrong-password":"Password सही नहीं है।","auth/invalid-credential":"Email या Password सही नहीं है।","permission-denied":"Firebase Rules अनुमति नहीं दे रहे।"};return map[e.code]||e.message||"Login में समस्या आई।"}
 async function logout(){try{await auth.signOut();toast("Logout हो गया।")}catch(e){toast(e.message)}}
-auth.onAuthStateChanged(async user=>{
+if(auth){auth.onAuthStateChanged(async user=>{
  currentUser=user;currentRole=null;
  if(user){try{currentRole=await getRole(user)}catch(e){console.error(e);currentRole="customer"}}
  renderAccount();await renderHistory();
@@ -481,7 +491,7 @@ auth.onAuthStateChanged(async user=>{
  $("panditSection").classList.toggle("hidden",currentRole!=="pandit");
  if(currentRole==="admin")loadAdminBookings();
  if(currentRole==="pandit")loadPanditBookings();
-});
+});} else { currentUser=null; currentRole=null; renderAccount(); }
 function renderAccount(){
  $("accountInfo").textContent=currentUser?`लॉगिन: ${currentUser.email} | Role: ${currentRole||"customer"}`:"आप लॉगिन नहीं हैं।";
  $("bookingNotice").textContent=currentUser?"आप लॉगिन हैं। बुकिंग सबमिट कर सकते हैं।":"बुकिंग करने के लिए पहले ग्राहक अकाउंट से लॉगिन करें।";
