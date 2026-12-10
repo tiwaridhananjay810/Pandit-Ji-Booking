@@ -342,14 +342,19 @@ function moveAppParts(){
  if(account)$("accountMount").appendChild(account);
  if(hist)$("historyMount").appendChild(hist);
 }
+
+const commonsFile=name=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name);
 const deityItems=[
- ["श्री गणेश","Ganesha"],["भगवान शिव","Shiva"],["श्री राम","Rama"],["श्री कृष्ण","Krishna"],["हनुमान जी","Hanuman"],["माता दुर्गा","Durga"],["माता लक्ष्मी","Lakshmi"],["माता सरस्वती","Saraswati"],["भगवान विष्णु","Vishnu"],["माता पार्वती","Parvati"],["कार्तिकेय","Kartikeya"],["साईं बाबा","Sai Baba"]
+ ["श्री गणेश","Lord Ganesh idol of Hindu God.jpg"],["भगवान शिव","Idol of lord shiva.jpg"],["श्री राम","Mere Ram.jpg"],["श्री कृष्ण","Lord Radhakrishna.jpg"],["हनुमान जी","Hanuman Bhagwan.jpg"],["माता दुर्गा","Hindu Goddess - Durga.jpg"],["माता लक्ष्मी","Shreelaxmi.jpg"],["माता सरस्वती","Ma Saraswati.jpg"],["भगवान विष्णु","Laxmi narayana.jpg"],["माता पार्वती","Goddess Parvati's idol at Manokamna Mandir.jpg"],["कार्तिकेय","Kartikeya At Kendusahi Swapneswar Temple.jpg"],["साईं बाबा","Sai Baba.jpg"]
 ];
-const templeItems=["केदारनाथ धाम","बद्रीनाथ धाम","गंगोत्री धाम","यमुनोत्री धाम","सोमनाथ मंदिर","द्वारका धाम","रामेश्वरम मंदिर","जगन्नाथ पुरी","काशी विश्वनाथ","मथुरा-वृंदावन","तिरुपति बालाजी","वैष्णो देवी","हरिद्वार","अमरनाथ धाम"];
+const templeItems=[
+ ["केदारनाथ धाम","Kedarnath shrine.jpg"],["बद्रीनाथ धाम","BadrinathTemple.JPG"],["गंगोत्री धाम","Gangotri Temple.jpg"],["यमुनोत्री धाम","Yamunotri Temple.jpg"],["सोमनाथ मंदिर","Somnath Temple.jpg"],["द्वारका धाम","Dwarkadhish Temple.jpg"],["रामेश्वरम मंदिर","Ramanathaswamy Temple.jpg"],["जगन्नाथ पुरी","Jagannath Temple Puri.jpg"],["काशी विश्वनाथ","Kashi Vishwanath Temple.jpg"],["मथुरा-वृंदावन","Banke Bihari Temple.jpg"],["तिरुपति बालाजी","Tirumala Venkateswara Temple.jpg"],["वैष्णो देवी","Vaishno Devi Temple.jpg"],["हरिद्वार","Har Ki Pauri Haridwar.jpg"],["अमरनाथ धाम","Amarnath Temple.jpg"]
+];
 function renderPhotoGalleries(){
  const d=$("deityGallery"),t=$("templeGallery");
- if(d)d.innerHTML=deityItems.map((x,i)=>'<article class="photoCard"><div style="height:112px;display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,#fff1b3,#f7b342)">'+["🐘","🔱","🏹","🦚","🙏","🦁","🪷","🎻","🪷","🌺","🛕","🙏"][i]+'</div><h3>'+x[0]+'</h3><button class="neonBtn" onclick="showScreen(\'bookingScreen\')">पूजा Booking</button></article>').join("");
- if(t)t.innerHTML=templeItems.map((x,i)=>'<article class="photoCard"><div style="height:112px;display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,#fff1b3,#f7b342)">🛕</div><h3>'+x+'</h3></article>').join("");
+ const photoCard=(name,file,kind)=>'<article class="photoCard"><img loading="lazy" referrerpolicy="no-referrer" src="'+commonsFile(file)+'" alt="'+name+'" onerror="this.onerror=null;this.src=commonsFile(kind===\'deity\'?"Lord Ganesh idol of Hindu God.jpg":"Kedarnath shrine.jpg")"><h3>'+name+'</h3>'+(kind==="deity"?'<button class="neonBtn" onclick="showScreen(\'bookingScreen\')">पूजा Booking</button>':'')+'</article>';
+ if(d)d.innerHTML=deityItems.map(x=>photoCard(x[0],x[1],"deity")).join("");
+ if(t)t.innerHTML=templeItems.map(x=>photoCard(x[0],x[1],"temple")).join("");
 }
 
 moveAppParts();renderPhotoGalleries();
