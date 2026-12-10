@@ -129,11 +129,11 @@ body{overflow:hidden;height:100vh;height:100dvh}
 #sixApp .galleryHeading{margin:24px 0 10px;text-align:center;color:#8d1c0e}
 #sixApp .photoCard{position:relative}
 #sixApp .photoCard .neonBtn{font-size:12px;padding:8px 10px}
-#sixApp .screen .panel,#sixApp .screen form{max-width:none}
+#sixApp .screen .panel,#sixApp .screen form{max-width:none}#sixApp .bottomNav{display:flex!important}#sixApp .quickCard img{height:125px}#sixApp .quickCard{border:2px solid #f0c15a;box-shadow:0 3px 12px #9d311d30}#sixApp .quickCard button{width:90%;background:linear-gradient(90deg,#c90012,#ed4b08)}
 #sixApp .successMark{font-size:90px;text-align:center;color:#1a9c39;text-shadow:0 0 18px #39ff39}
 #sixApp .successBox{margin:30px auto;background:#fffdf4;border:2px solid #36c747;border-radius:20px;padding:24px;text-align:center;box-shadow:0 0 20px #39ff39}
 #sixApp .screen .card{box-shadow:0 0 9px #ffdf00,0 4px 12px #66220b18}
-body>header,body>nav,body>main>.hero,body>main>#services,body>main>#booking,body>main>#history,body>main>#account,body>footer{display:none!important}
+body>header,body>nav,body>main,body>footer{display:none!important}
 @media(min-width:700px){#sixApp .quickGrid,#sixApp .photoGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#sixApp .quickCard img,#sixApp .photoCard img{height:145px}}
 </style>
 </head>
@@ -153,16 +153,16 @@ body>header,body>nav,body>main>.hero,body>main>#services,body>main>#booking,body
   <div class="payNote">🛡️ Payment सिर्फ पूजा के बाद<br>(Cash / UPI / Online) — कोई Advance नहीं</div>
   <h2 class="galleryHeading">🪔 हमारी सभी पूजा सेवाएँ — हर पूजा ₹100 से 🪔</h2>
   <p class="note" style="text-align:center">फोटो बाईं ओर • पूजा का नाम और बुकिंग दाईं ओर • कीमत आप बाद में बदल सकते हैं</p>
-  <div id="allPujaCards"></div>
-  <h2 class="galleryHeading">🙏 सभी भगवानों के दर्शन और पूजा बुकिंग 🙏</h2><div class="photoGrid" id="deityGallery"></div>
-  <h2 class="galleryHeading">🛕 भारत के प्रमुख मंदिर 🛕</h2><div class="photoGrid" id="templeGallery"></div>
+  <div id="allPujaCards" class="hidden"></div>
+  <div class="hidden" id="deityGallery"></div>
+  <div class="hidden" id="templeGallery"></div>
   <button class="neonBtn" style="width:100%;margin-top:16px" onclick="showScreen('bookingScreen')">पूजा बुकिंग करें</button>
  </section>
  <section class="screen" id="bookingScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← वापस</button><div class="appHead"><h2>🙏 पूजा बुकिंग</h2><small>पूजा की तारीख, समय और भाषा चुनें</small></div><div id="bookingPujaPreview" class="bookingPujaPreview"><img id="bookingPujaImage" alt="चुनी हुई पूजा"><div><h3 id="bookingPujaName">पूजा चुनें</h3><strong id="bookingPujaPrice">₹100</strong></div></div><div id="bookingMount"></div></section>
  <section class="screen" id="reviewScreen"><button class="backBtn" onclick="showScreen('bookingScreen')">← वापस</button><div class="appHead"><h2>बुकिंग की समीक्षा</h2></div><div class="successBox"><h2>आपकी पूजा बुकिंग की जानकारी</h2><p>नाम, पूजा, तारीख, समय और पता सब सही जाँच लें।</p><p>कोई Advance Payment नहीं। भुगतान पूजा के बाद सीधे पंडित जी को होगा।</p><button class="neonBtn" onclick="showScreen('bookingScreen')">जानकारी जाँचें</button></div></section>
  <section class="screen" id="successScreen"><div class="successBox"><div class="successMark">✓</div><h2>Booking Confirmed!</h2><p>आपकी बुकिंग सफलतापूर्वक दर्ज हुई।</p><p>भुगतान पूजा के बाद सीधे पंडित जी को करें।</p><button class="neonBtn" onclick="showScreen('accountScreen')">मेरी बुकिंग देखें</button><button class="backBtn" onclick="showScreen('homeScreen')">Home</button></div></section>
  <section class="screen" id="accountScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← Home</button><div class="appHead"><h2>My Account / मेरी बुकिंग</h2><small>Login • Booking History • Support</small></div><div id="accountMount"></div><div id="historyMount"></div><div class="payNote">Customer Support: <a href="tel:7603085003">7603085003 — Call Now</a></div></section>
- <div class="bottomNav" style="display:none"><button onclick="showScreen('homeScreen')"><span>🏠</span>Home</button><button onclick="showScreen('bookingScreen')"><span>🪔</span>Bookings</button><button onclick="showScreen('accountScreen')"><span>👤</span>Profile</button><button onclick="showScreen('homeScreen')"><span>☰</span>More</button></div>
+ <div class="bottomNav"><button onclick="showScreen('homeScreen')"><span>🏠</span>Home</button><button onclick="showScreen('bookingScreen')"><span>🪔</span>Bookings</button><button onclick="showScreen('accountScreen')"><span>👤</span>Profile</button><button onclick="showScreen('homeScreen')"><span>☰</span>More</button></div>
 </div>
 <header>
   <div class="brand-mark">🙏 🪔 🙏</div>
@@ -471,6 +471,7 @@ function renderPhotoGalleries(){
 
 moveAppParts();renderPhotoGalleries();
 loadPujas();
+setTimeout(()=>showScreen("homeScreen"),2200);
 </script>
 </body>
 </html>
