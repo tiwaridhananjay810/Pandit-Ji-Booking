@@ -320,6 +320,7 @@ function updatePrice(){const p=selectedPuja();if(!p){$("priceSummary").textConte
 $("puja").addEventListener("change",updatePrice);$("samagri").addEventListener("change",updatePrice);
 async function loadPujas(){
  pujas=fallbackPujas.map(p=>({...p}));
+ renderPujas();
  try{
   const snap=await db.collection("pujas").where("active","==",true).get();
   snap.docs.forEach(d=>{const saved={id:d.id,...d.data()};const i=pujas.findIndex(p=>p.id===d.id||p.id===saved.id);if(i>=0)pujas[i]={...pujas[i],...saved,image:saved.image||pujas[i].image};else pujas.push(saved)});
