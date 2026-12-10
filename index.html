@@ -299,7 +299,7 @@ function renderPujas(){
  list.innerHTML=pujas.map(p=>{const photo=commonsFile(p.image||"Lord Ganesh idol of Hindu God.jpg");return `<article class="card pujaPhotoCard"><img class="pujaPhoto" loading="lazy" referrerpolicy="no-referrer" src="${photo}" alt="${safe(p.name)}" onerror="this.onerror=null;this.src=commonsFile('Lord Ganesh idol of Hindu God.jpg')"><div class="pujaInfo"><h3>${safe(p.name)}</h3><p>${safe(p.description||"पूजा सेवा")}</p><p class="price">पूजा शुल्क: <strong>${money(p.price??100)}</strong></p><p class="note">सामग्री: ${money(p.samagriPrice)} (वैकल्पिक)</p><button class="neonBtn" onclick="choosePuja('${safe(p.id)}')">🙏 पूजा बुक करें</button></div></article>`}).join("");
  const old=sel.value;sel.innerHTML='<option value="">पूजा चुनें</option>'+pujas.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join("");if(pujas.some(p=>p.id===old))sel.value=old;updatePrice();
 }
-function choosePuja(id){$("puja").value=id;updatePrice();$("booking").scrollIntoView({behavior:"smooth"})}
+function choosePuja(id){if(!pujas.some(p=>p.id===id)){toast("यह पूजा सूची में नहीं मिली।");return;} $("puja").value=id;updatePrice();showScreen("bookingScreen");setTimeout(()=>{$("puja").focus({preventScroll:true});},360);}
 function selectedPuja(){return pujas.find(p=>p.id===$("puja").value)}
 function updatePrice(){const p=selectedPuja();if(!p){$("priceSummary").textContent="पूजा चुनने पर शुल्क यहाँ दिखेगा।";return}const s=$("samagri").value==="yes"?Number(p.samagriPrice||0):0;$("priceSummary").textContent=`पूजा शुल्क: ${money(p.price)}  |  सामग्री शुल्क: ${money(s)}  |  कुल अनुमानित शुल्क: ${money(Number(p.price||0)+s)}`}
 $("puja").addEventListener("change",updatePrice);$("samagri").addEventListener("change",updatePrice);
