@@ -137,7 +137,7 @@ body>header,body>nav,body>main>.hero,body>main>#services,body>main>#booking,body
  <section class="screen" id="reviewScreen"><button class="backBtn" onclick="showScreen('bookingScreen')">← वापस</button><div class="appHead"><h2>बुकिंग की समीक्षा</h2></div><div class="successBox"><h2>आपकी पूजा बुकिंग की जानकारी</h2><p>नाम, पूजा, तारीख, समय और पता सब सही जाँच लें।</p><p>कोई Advance Payment नहीं। भुगतान पूजा के बाद सीधे पंडित जी को होगा।</p><button class="neonBtn" onclick="showScreen('bookingScreen')">जानकारी जाँचें</button></div></section>
  <section class="screen" id="successScreen"><div class="successBox"><div class="successMark">✓</div><h2>Booking Confirmed!</h2><p>आपकी बुकिंग सफलतापूर्वक दर्ज हुई।</p><p>भुगतान पूजा के बाद सीधे पंडित जी को करें।</p><button class="neonBtn" onclick="showScreen('accountScreen')">मेरी बुकिंग देखें</button><button class="backBtn" onclick="showScreen('homeScreen')">Home</button></div></section>
  <section class="screen" id="accountScreen"><button class="backBtn" onclick="showScreen('homeScreen')">← Home</button><div class="appHead"><h2>My Account / मेरी बुकिंग</h2><small>Login • Booking History • Support</small></div><div id="accountMount"></div><div id="historyMount"></div><div class="payNote">Customer Support: <a href="tel:7603085003">7603085003 — Call Now</a></div></section>
- <div class="bottomNav"><button onclick="showScreen('homeScreen')"><span>🏠</span>Home</button><button onclick="showScreen('bookingScreen')"><span>🪔</span>Bookings</button><button onclick="showScreen('accountScreen')"><span>👤</span>Profile</button><button onclick="showScreen('homeScreen')"><span>☰</span>More</button></div>
+ <div class="bottomNav" style="display:none"><button onclick="showScreen('homeScreen')"><span>🏠</span>Home</button><button onclick="showScreen('bookingScreen')"><span>🪔</span>Bookings</button><button onclick="showScreen('accountScreen')"><span>👤</span>Profile</button><button onclick="showScreen('homeScreen')"><span>☰</span>More</button></div>
 </div>
 <header>
   <div class="brand-mark">🙏 🪔 🙏</div>
@@ -395,8 +395,9 @@ $("date").min=(()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezone
 const appScreenOrder=["splashScreen","homeScreen","bookingScreen","reviewScreen","successScreen","accountScreen"];
 let activeScreenDirection="next";
 function showScreen(id){
- const screens=[...document.querySelectorAll("#sixApp .screen")],current=screens.find(x=>x.classList.contains("active")),next=$(id);
+ const screens=[...document.querySelectorAll("#sixApp .screen")],current=screens.find(x=>x.classList.contains("active")),next=$(id),bottomNav=document.querySelector("#sixApp .bottomNav");
  if(!next||next===current)return;
+ if(bottomNav)bottomNav.style.display=id==="splashScreen"?"none":"flex";
  const from=appScreenOrder.indexOf(current?.id),to=appScreenOrder.indexOf(id);
  activeScreenDirection=to>=from?"next":"prev";
  screens.forEach(x=>{x.classList.remove("active","slideNext","slidePrev");});
