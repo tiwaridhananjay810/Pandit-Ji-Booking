@@ -321,7 +321,8 @@ function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidd
 function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderPujas(){
- const list=$("pujaList"),sel=$("puja");
+ const list=$("allPujaCards"),sel=$("puja");
+ if(!list||!sel){console.error("Puja catalog container missing");return;}
  list.innerHTML=pujas.map(p=>{const photo=commonsFile(p.image||"Lord Ganesh idol of Hindu God.jpg");return `<article class="card pujaPhotoCard"><img class="pujaPhoto" loading="lazy" referrerpolicy="no-referrer" src="${photo}" alt="${safe(p.name)}" onerror="this.onerror=null;this.src=commonsFile('Lord Ganesh idol of Hindu God.jpg')"><div class="pujaInfo"><h3>${safe(p.name)}</h3><p>${safe(p.description||"पूजा सेवा")}</p><p class="price">पूजा शुल्क: <strong>${money(p.price??100)}</strong></p><p class="note">सामग्री: ${money(p.samagriPrice)} (वैकल्पिक)</p><button class="neonBtn" onclick="choosePuja('${safe(p.id)}')">🙏 पूजा बुक करें</button></div></article>`}).join("");
  const old=sel.value;sel.innerHTML='<option value="">पूजा चुनें</option>'+pujas.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join("");if(pujas.some(p=>p.id===old))sel.value=old;updatePrice();
 }
@@ -431,7 +432,7 @@ function showScreen(id){
 })();
 function moveAppParts(){
  const puja=$("pujaList"),form=$("bookingForm"),hist=$("historyList"),account=$("accountPanel");
- if(puja)$("allPujaCards").appendChild(puja);
+ // Puja cards are rendered directly into #allPujaCards; do not move the legacy list.
  if(form)$("bookingMount").appendChild(form);
  if(account)$("accountMount").appendChild(account);
  if(hist)$("historyMount").appendChild(hist);
