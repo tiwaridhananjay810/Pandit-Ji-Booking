@@ -57,16 +57,16 @@ footer{margin-top:35px;text-align:center;background:#51150d;color:#ffe9c3;paddin
 @media(max-width:600px){.row{grid-template-columns:1fr}.wrap{padding:12px}.hero{padding:24px 14px}nav{gap:2px}nav a{padding:8px;font-size:13px}}
 
 /* Approved six-screen saffron/red/gold UI + neon highlights */
-#sixApp{font-family:Arial,sans-serif;color:#4b1c0e;background:radial-gradient(circle at top,#fff5c7,#fff8e9 55%,#f5d89b);min-height:100vh}
+#sixApp{font-family:Arial,sans-serif;color:#4b1c0e;background:radial-gradient(circle at top,#fff5c7,#fff8e9 55%,#f5d89b);height:100vh;height:100dvh;min-height:0;position:relative;overflow:hidden;touch-action:pan-y}
 #sixApp *{box-sizing:border-box}
-#sixApp .screen{display:none;min-height:100vh;padding:14px 14px 92px;max-width:760px;margin:auto}
+#sixApp .screen{display:none;height:100vh;height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 14px 100px;max-width:760px;margin:auto}
 #sixApp .screen.active{display:block}
 #sixApp .screen.active.slideNext{animation:pageSlideFromRight .34s cubic-bezier(.2,.75,.25,1) both}
 #sixApp .screen.active.slidePrev{animation:pageSlideFromLeft .34s cubic-bezier(.2,.75,.25,1) both}
 @keyframes pageSlideFromRight{from{opacity:.55;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
 @keyframes pageSlideFromLeft{from{opacity:.55;transform:translateX(-100%)}to{opacity:1;transform:translateX(0)}}
 #sixApp{overflow-x:hidden}
-body{overflow-x:hidden}
+body{overflow:hidden;height:100vh;height:100dvh}
 @keyframes screenIn{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
 #sixApp .splash{min-height:100vh;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#fff6bf 0,#f8a72e 45%,#a51e12 100%);color:#fff}
 #sixApp .ganesha{font-size:clamp(90px,25vw,160px);filter:drop-shadow(0 0 18px #fff200) drop-shadow(0 0 28px #22ff55)}
