@@ -400,7 +400,7 @@ try {
  auth=firebase.auth(); db=firebase.firestore(); firebaseReady=true;
 } catch(initError) {
  console.error("Firebase initialization failed:",initError);
- toast("सर्वर से कनेक्शन नहीं हुआ। इंटरनेट जाँचकर Reload करें।");
+ console.warn("Firebase unavailable; continuing in offline UI mode.");
  // ऐप की स्क्रीन और नेविगेशन Firebase के बिना भी खुलेंगे।
 }
 let currentUser=null, currentRole=null, pujas=[], pendingBookingData=null;
