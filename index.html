@@ -453,7 +453,7 @@ function setSamagri(value){$("samagri").value=value;$("samagriNo").classList.tog
 function selectedPuja(){return pujas.find(p=>p.id===$("puja").value)}
 function updatePrice(){const p=selectedPuja();if(!p){$("priceSummary").textContent="पूजा चुनने पर शुल्क यहाँ दिखेगा।";return}const s=$("samagri").value==="yes"?Number(p.samagriPrice||0):0;$("priceSummary").textContent=`पूजा शुल्क: ${money(p.price)}  |  सामग्री शुल्क: ${money(s)}  |  कुल अनुमानित शुल्क: ${money(Number(p.price||0)+s)}`}
 $("puja").addEventListener("change",()=>{updatePrice();updateBookingPreview()});$("samagri").addEventListener("change",updatePrice);
-async function loadPujas(){
+async async function loadPujas(){
  pujas=fallbackPujas.map(p=>({...p}));
  renderPujas();renderHomeCards();
  try{
@@ -507,7 +507,7 @@ $("bookingForm").addEventListener("submit",async e=>{
  finally{btn.disabled=false;btn.textContent="Booking Submit करें"}
 });
 
-async function confirmBooking(){if(!currentUser||!pendingBookingData){toast("पहले बुकिंग जानकारी भरें।");return}const btn=$("confirmBookingBtn");btn.disabled=true;btn.textContent="सेव हो रहा है…";try{const ref=await db.collection("bookings").add(pendingBookingData);$("successBookingId").textContent="Booking ID: "+ref.id;$("bookingForm").reset();pendingBookingData=null;updatePrice();showScreen("successScreen");await renderHistory();toast("Booking दर्ज हो गई।")}catch(err){toast("बुकिंग सेव नहीं हुई: "+authError(err))}finally{btn.disabled=false;btn.textContent="☑ कन्फर्म करें"}}
+async async function confirmBooking(){if(!currentUser||!pendingBookingData){toast("पहले बुकिंग जानकारी भरें।");return}const btn=$("confirmBookingBtn");btn.disabled=true;btn.textContent="सेव हो रहा है…";try{const ref=await db.collection("bookings").add(pendingBookingData);$("successBookingId").textContent="Booking ID: "+ref.id;$("bookingForm").reset();pendingBookingData=null;updatePrice();showScreen("successScreen");await renderHistory();toast("Booking दर्ज हो गई।")}catch(err){toast("बुकिंग सेव नहीं हुई: "+authError(err))}finally{btn.disabled=false;btn.textContent="☑ कन्फर्म करें"}}
 async function renderHistory(){
  const box=$("historyList");if(!currentUser){box.innerHTML='<p class="note">अपनी बुकिंग देखने के लिए ग्राहक अकाउंट से लॉगिन करें।</p>';return}
  try{const snap=await db.collection("bookings").where("customerUid","==",currentUser.uid).get();if(snap.empty){box.innerHTML="<p>अभी कोई बुकिंग नहीं है।</p>";return}
