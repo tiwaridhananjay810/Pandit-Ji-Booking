@@ -77,6 +77,16 @@ footer{margin-top:35px;text-align:center;background:#51150d;color:#ffe9c3;paddin
 #sixApp .quickGrid,#sixApp .photoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #sixApp .quickCard,#sixApp .photoCard{background:#fffdf4;border:2px solid #e9b53d;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 0 8px #ffdf00,0 4px 12px #69220b22}
 #sixApp .quickCard img,#sixApp .photoCard img{width:100%;height:120px;object-fit:cover;background:#f6d58b}
+#sixApp .pujaPhotoCard{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:stretch;margin:10px 0;padding:9px;background:linear-gradient(135deg,#fffdf2,#fff0bd 55%,#e9ffd9);border:2px solid #f3c52f;border-radius:18px;box-shadow:0 0 10px #ffe600,0 0 17px #49ff57,0 5px 14px #6a270c22;overflow:hidden}
+#sixApp .pujaPhotoCard .pujaPhoto{width:112px;height:100%;min-height:142px;max-height:190px;object-fit:cover;border-radius:13px;border:2px solid #ffe34b;animation:pujaPhotoGlow 2.8s ease-in-out infinite alternate;filter:saturate(1.12)}
+#sixApp .pujaInfo{text-align:left;min-width:0;padding:2px 3px}
+#sixApp .pujaInfo h3{font-size:15px;line-height:1.35;margin:2px 0 5px;color:#861b0d}
+#sixApp .pujaInfo p{font-size:12px;margin:4px 0}
+#sixApp .pujaInfo .price{font-size:14px;color:#176b21;font-weight:800}
+#sixApp .pujaInfo .neonBtn{font-size:12px;padding:9px 12px;margin:5px 0}
+@keyframes pujaPhotoGlow{0%{box-shadow:0 0 5px #ffe600,0 0 8px #40ff55;transform:scale(.99)}100%{box-shadow:0 0 13px #ffe600,0 0 22px #32ff52;transform:scale(1.015)}}
+#sixApp .photoCard img{animation:pujaPhotoGlow 3.2s ease-in-out infinite alternate}
+@media(max-width:360px){#sixApp .pujaPhotoCard{grid-template-columns:94px minmax(0,1fr)}#sixApp .pujaPhotoCard .pujaPhoto{width:94px}}
 #sixApp .quickCard h3,#sixApp .photoCard h3{font-size:15px;margin:8px 4px;color:#8b2010}
 #sixApp .quickCard button,#sixApp .photoCard button{margin:4px 4px 10px;padding:9px 12px}
 #sixApp .payNote{margin:15px 0;padding:14px;border:2px solid #36bb42;border-radius:14px;background:#efffe4;text-align:center;font-weight:800;box-shadow:0 0 12px #3cff39}
@@ -245,10 +255,34 @@ const auth=firebase.auth(), db=firebase.firestore();
 let currentUser=null, currentRole=null, pujas=[];
 // शुरुआती पूजा सूची; वास्तविक शुल्क Admin Firebase में सेट करेगा।
 const fallbackPujas=[
- {id:"satyanarayan",name:"सत्यनारायण पूजा",description:"घर में सुख और समृद्धि के लिए।",price:0,samagriPrice:0},
- {id:"grihpravesh",name:"गृह प्रवेश पूजा",description:"नए घर में शुभ और मंगलमय प्रवेश के लिए।",price:0,samagriPrice:0},
- {id:"vivah",name:"विवाह पूजा",description:"विवाह संस्कार एवं वैदिक विधि के लिए।",price:0,samagriPrice:0},
- {id:"rudrabhishek",name:"रुद्राभिषेक",description:"भगवान शिव की विशेष पूजा।",price:0,samagriPrice:0}
+ {id:"satyanarayan",name:"सत्यनारायण पूजा",description:"घर में सुख और समृद्धि के लिए।",price:100,samagriPrice:0,image:"Lord Ganesh idol of Hindu God.jpg"},
+ {id:"grihpravesh",name:"गृह प्रवेश पूजा",description:"नए घर में शुभ और मंगलमय प्रवेश।",price:100,samagriPrice:0,image:"Idol of lord shiva.jpg"},
+ {id:"vivah",name:"विवाह पूजा",description:"विवाह संस्कार एवं वैदिक विधि।",price:100,samagriPrice:0,image:"Lord Radhakrishna.jpg"},
+ {id:"rudrabhishek",name:"रुद्राभिषेक",description:"भगवान शिव की विशेष पूजा।",price:100,samagriPrice:0,image:"Idol of lord shiva.jpg"},
+ {id:"yantra-sthapana",name:"श्री यंत्र / कुबेर यंत्र / वास्तु यंत्र स्थापना",description:"समृद्धि, शुभता और वास्तु शांति हेतु यंत्र स्थापना।",price:100,samagriPrice:0,image:"Shreelaxmi.jpg"},
+ {id:"tulsi-vivah",name:"तुलसी विवाह एवं तुलसी स्थापना पूजा",description:"तुलसी विवाह, स्थापना और वैदिक पूजन।",price:100,samagriPrice:0,image:"Lord Radhakrishna.jpg"},
+ {id:"vriksha-pujan",name:"पीपल / वट वृक्ष पूजन",description:"पीपल और वट वृक्ष का पारंपरिक पूजन।",price:100,samagriPrice:0,image:"Goddess Parvati's idol at Manokamna Mandir.jpg"},
+ {id:"navratri-durga",name:"नवरात्रि एवं दुर्गा पूजा (कलश स्थापना, संधि पूजा, विसर्जन)",description:"नवरात्रि के सभी प्रमुख अनुष्ठान।",price:100,samagriPrice:0,image:"Hindu Goddess - Durga.jpg"},
+ {id:"kali-puja",name:"काली पूजा / श्यामा पूजा",description:"माँ काली की विधि-विधान से पूजा।",price:100,samagriPrice:0,image:"Hindu Goddess - Durga.jpg"},
+ {id:"jagaddhatri-bipodtarini",name:"जगद्धात्री एवं विपदतारिणी पूजा",description:"माँ जगद्धात्री और विपदतारिणी पूजा।",price:100,samagriPrice:0,image:"Hindu Goddess - Durga.jpg"},
+ {id:"diwali-lakshmi",name:"दीवाली / लक्ष्मी-गणेश पूजा (कोजागरी एवं लक्ष्मी पूजा)",description:"दीपावली, कोजागरी और लक्ष्मी-गणेश पूजन।",price:100,samagriPrice:0,image:"Shreelaxmi.jpg"},
+ {id:"ganesh-chaturthi",name:"गणेश चतुर्थी स्थापना एवं विसर्जन",description:"श्री गणेश स्थापना, पूजन और विसर्जन।",price:100,samagriPrice:0,image:"Lord Ganesh idol of Hindu God.jpg"},
+ {id:"saraswati-puja",name:"सरस्वती पूजा (बसंत पंचमी)",description:"विद्या और बुद्धि की देवी माँ सरस्वती का पूजन।",price:100,samagriPrice:0,image:"Ma Saraswati.jpg"},
+ {id:"vishwakarma-puja",name:"विश्वकर्मा पूजा",description:"औजार, मशीन और कार्यस्थल का पूजन।",price:100,samagriPrice:0,image:"Kartikeya At Kendusahi Swapneswar Temple.jpg"},
+ {id:"mahashivratri",name:"महाशिवरात्रि पूजा (चार प्रहर)",description:"चार प्रहर की विशेष शिव पूजा।",price:100,samagriPrice:0,image:"Idol of lord shiva.jpg"},
+ {id:"janmashtami-radhashtami",name:"जन्माष्टमी एवं राधाष्टमी पूजा",description:"श्रीकृष्ण जन्मोत्सव और राधाष्टमी पूजन।",price:100,samagriPrice:0,image:"Lord Radhakrishna.jpg"},
+ {id:"chhath-puja",name:"छठ पूजा एवं सूर्य अर्घ्य",description:"सूर्य देव को अर्घ्य और छठ पूजा विधि।",price:100,samagriPrice:0,image:"Mere Ram.jpg"},
+ {id:"teej-karwa-jitiya",name:"तीज (हरतालिका, हरियाली, कजरी), करवा चौथ एवं जितिया व्रत पूजा",description:"व्रत, संकल्प और पारंपरिक पूजन।",price:100,samagriPrice:0,image:"Goddess Parvati's idol at Manokamna Mandir.jpg"},
+ {id:"vat-savitri-ahoi",name:"वट सावित्री एवं अहोई अष्टमी पूजा",description:"परिवार की मंगलकामना हेतु व्रत पूजा।",price:100,samagriPrice:0,image:"Goddess Parvati's idol at Manokamna Mandir.jpg"},
+ {id:"govardhan-bhai-dooj",name:"गोवर्धन पूजा, भाई दूज एवं रक्षा बंधन पूजा",description:"पर्व एवं पारिवारिक मंगल पूजा।",price:100,samagriPrice:0,image:"Lord Radhakrishna.jpg"},
+ {id:"guru-purnima-sankranti",name:"गुरु पूर्णिमा, मकर संक्रांति एवं अक्षय तृतीया पूजा",description:"पुण्य पर्वों के विशेष अनुष्ठान।",price:100,samagriPrice:0,image:"Laxmi narayana.jpg"},
+ {id:"ram-navami-hanuman-ekadashi",name:"राम नवमी, हनुमान जयंती एवं एकादशी पूजा",description:"श्रीराम, हनुमान जी और एकादशी के अनुष्ठान।",price:100,samagriPrice:0,image:"Hanuman Bhagwan.jpg"},
+ {id:"antim-sanskar",name:"अंतिम संस्कार (दाहसंस्कार विधि) एवं अस्थि विसर्जन",description:"परंपरानुसार अंतिम संस्कार और अस्थि विसर्जन विधि।",price:100,samagriPrice:0,image:"Kedarnath shrine.jpg"},
+ {id:"dashgatra-terahvin",name:"दशगात्र / दश क्रिया एवं तेरहवीं श्राद्ध पूजा",description:"दशगात्र, दश क्रिया और तेरहवीं विधि।",price:100,samagriPrice:0,image:"Har Ki Pauri Haridwar.jpg"},
+ {id:"varshik-shraddh",name:"वार्षिक श्राद्ध (बरसी)",description:"पूर्वजों के निमित्त वार्षिक श्राद्ध कर्म।",price:100,samagriPrice:0,image:"Har Ki Pauri Haridwar.jpg"},
+ {id:"pitru-tarpan-pinddaan",name:"पितृ पक्ष तर्पण एवं पिंडदान",description:"पितरों के निमित्त तर्पण और पिंडदान।",price:100,samagriPrice:0,image:"Har Ki Pauri Haridwar.jpg"},
+ {id:"narayan-bali",name:"नारायण बलि, नाग बलि एवं त्रिपिंडी श्राद्ध",description:"परंपरागत पितृ कर्म एवं श्राद्ध अनुष्ठान।",price:100,samagriPrice:0,image:"Kedarnath shrine.jpg"},
+ {id:"ganga-moksha",name:"गंगा पूजन एवं मोक्ष नारायण बलि",description:"गंगा पूजन और मोक्ष संबंधी वैदिक विधि।",price:100,samagriPrice:0,image:"Har Ki Pauri Haridwar.jpg"}
 ];
 const $=id=>document.getElementById(id);
 function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3500)}
@@ -256,7 +290,7 @@ function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderPujas(){
  const list=$("pujaList"),sel=$("puja");
- list.innerHTML=pujas.map(p=>`<article class="card"><h3>${safe(p.name)}</h3><p>${safe(p.description||"पूजा सेवा")}</p><p class="price">पूजा शुल्क: ${money(p.price)}</p><p class="note">सामग्री: ${money(p.samagriPrice)} (वैकल्पिक)</p><button onclick="choosePuja('${safe(p.id)}')">यह पूजा चुनें</button></article>`).join("");
+ list.innerHTML=pujas.map(p=>{const photo=commonsFile(p.image||"Lord Ganesh idol of Hindu God.jpg");return `<article class="card pujaPhotoCard"><img class="pujaPhoto" loading="lazy" referrerpolicy="no-referrer" src="${photo}" alt="${safe(p.name)}" onerror="this.onerror=null;this.src=commonsFile('Lord Ganesh idol of Hindu God.jpg')"><div class="pujaInfo"><h3>${safe(p.name)}</h3><p>${safe(p.description||"पूजा सेवा")}</p><p class="price">पूजा शुल्क: <strong>${money(p.price??100)}</strong></p><p class="note">सामग्री: ${money(p.samagriPrice)} (वैकल्पिक)</p><button class="neonBtn" onclick="choosePuja('${safe(p.id)}')">🙏 पूजा बुक करें</button></div></article>`}).join("");
  const old=sel.value;sel.innerHTML='<option value="">पूजा चुनें</option>'+pujas.map(p=>`<option value="${safe(p.id)}">${safe(p.name)}</option>`).join("");if(pujas.some(p=>p.id===old))sel.value=old;updatePrice();
 }
 function choosePuja(id){$("puja").value=id;updatePrice();$("booking").scrollIntoView({behavior:"smooth"})}
@@ -264,8 +298,11 @@ function selectedPuja(){return pujas.find(p=>p.id===$("puja").value)}
 function updatePrice(){const p=selectedPuja();if(!p){$("priceSummary").textContent="पूजा चुनने पर शुल्क यहाँ दिखेगा।";return}const s=$("samagri").value==="yes"?Number(p.samagriPrice||0):0;$("priceSummary").textContent=`पूजा शुल्क: ${money(p.price)}  |  सामग्री शुल्क: ${money(s)}  |  कुल अनुमानित शुल्क: ${money(Number(p.price||0)+s)}`}
 $("puja").addEventListener("change",updatePrice);$("samagri").addEventListener("change",updatePrice);
 async function loadPujas(){
- try{const snap=await db.collection("pujas").where("active","==",true).get();if(!snap.empty){pujas=snap.docs.map(d=>({id:d.id,...d.data()}));}else{pujas=fallbackPujas}}
- catch(e){console.warn(e);pujas=fallbackPujas}
+ pujas=fallbackPujas.map(p=>({...p}));
+ try{
+  const snap=await db.collection("pujas").where("active","==",true).get();
+  snap.docs.forEach(d=>{const saved={id:d.id,...d.data()};const i=pujas.findIndex(p=>p.id===d.id||p.id===saved.id);if(i>=0)pujas[i]={...pujas[i],...saved,image:saved.image||pujas[i].image};else pujas.push(saved)});
+ }catch(e){console.warn("Firestore pujas unavailable; showing built-in puja list",e)}
  renderPujas();
 }
 function openAuth(mode){$("authModal").classList.remove("hidden");$("authTitle").textContent=mode==="signup"?"Customer Sign Up":"Login";$("authSubmit").textContent=mode==="signup"?"Account बनाएँ":"Login";$("authForm").dataset.mode=mode;$("authMessage").textContent=""}
